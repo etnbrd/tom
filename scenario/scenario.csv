@@ -1,5 +1,35 @@
-id,vitrine,Dino,quest
-name,Vitrine,Dino,Quête
-desc,La vitrine brisée du musée,Un très vieux squelette de dinosaure,
-step,update,C'est un très beau dinosaure !,examiner la vitrine
-step,"Etrange...! Ca a été brisé de l'interieur...",C'est un très beau dinosaure !,trouver ce qui a brisé la vitrine
+id,vitrine,directeur,maryvone,marc,Dino,policier,analyseur
+name,La vitrine de la clé des spectres,directeur du musée,Maryvonne,Marc,Dino,Policiers dans la rue,Analyseur moléculaire
+desc,,An antique dollmaker with twitchy fingers,Techinicienne de surface du musée,Un touriste coréen avec un bob et des grosses lunettes. Il à l'air de connaître pleins de trucs sur le musée.,Un très vieux squelette de dinosaure,,"Une machine compliqué, ça clignote ..."
+step,update,update,"Bonjour, vous devriez aller parler au directeur",*clic* *clic* Je prend des photos.,C'est un très beau dinosaure !,"On a encerclé le bâtiment, tout est sous contrôle.","Une machine compliqué, ça clignote ..."
+step,Hum ... on dirait qu'il manque quelque chose. Cette vitrine est bien vide.,update,,,,,
+step,update,"Vous tombez à pic... La clé des spectres à été volée !
+Personne n'est sorti du batiment depuis l'évenement.
+La vitrine est encore exactement dans l'état dans laquelle on l'a trouvé.
+Peut-être que vous pourriez commencer par aller voir si il y a des indices ?",,,,,
+step,"Clairement, cette vitrine à été malemené pendant le cambriolage. La plaque informative est légerment tordue.
+Et on vois clairement des empreintes de doigts sur la vitrine ! On devroit pouvoir les relever pour identifier le suspect !
+Du scotch et de la poudre, où pourrait-on trouver ça ?",,,,,,
+step,,,update,"Olala, la clé des spectres à été volée.",,,
+step,update,,"Vous voulez de la poussière ?!? Oui, je dois en avoir dans cette poubelle, tenez.","Si quelqu'un l'a volée, c'est peut être un fantôme. En tout cas, c'est sûr que c'est pas moi.",,,
+step,"BANGO ! On a les empreintes.
+Le directeur devrait avoir les empruntes de tous les gens qui étaient dans le batiment. On devrait pouvoir les identifier.",update,,,,,
+step,,Vous avez les empreintes du coupable ? Vous devriez aller au labo pour les faire identifier.,,,,,
+step,,,,,,,
+step,,,,,,,
+step,,,update,invisible,,,
+step,,,"Votre suspicion porte sur ma négligence ? Je néttoie ce musée de fond en comble tous les jours. Vous pensez vraiment que j'aurais laissé des traces de doigt sur une vitrine si j'étais coupable. Allez, cessez vos enfantillage, je dois filer, j'ai encore tout un squelette de Triceratops à dépoussièrer.",update,,,
+step,,,invisible,"C'est pas moi !
+Je vous jure c'est pas moi, c'est un fantôme.
+Je l'ai vu.
+C'est un fantôme.",,,
+step,,,,,,,
+step,,,,,,,
+step,,,,update,,,
+step,,update,,ALORS ! Je vois disais bien que c'était pas moi ! C'est un fantôme ! J'en suis sûr.,,,
+step,,"Un fantôme vous dites ? C'est vrai qu'il se passe des choses louche dans ce musée. Vous devriez aller voir dans la salle des archives, c'est là qu'on a le plus d'activité louche. Je vous aurais bien accompagné, c'est pas du tout que j'ai la frousse, mais je dois trier mes trombones par taille.",,,,,
+step,,,,,,,
+step,,,,,,,
+step,,,,,,,
+step,,update,,,,,
+step,,La clé des spectre ? Elle est liée à une des portes dans la salle de l'egypte antique. Mais personne n'a jamais réussi à la faire marcher.,,,,,
