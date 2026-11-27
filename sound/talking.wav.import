@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cgug6q4yumv2d"
-path="res://.godot/imported/talking.wav-3cafdd47f3eb74cb346c9c628bb243b8.sample"
+path="res://.godot/imported/talking.wav-d6efb8052aa94a1cec32e768d26a7806.sample"
 
 [deps]
 
-source_file="res://Asset/sound/talking.wav"
-dest_files=["res://.godot/imported/talking.wav-3cafdd47f3eb74cb346c9c628bb243b8.sample"]
+source_file="res://sound/talking.wav"
+dest_files=["res://.godot/imported/talking.wav-d6efb8052aa94a1cec32e768d26a7806.sample"]
 
 [params]
 

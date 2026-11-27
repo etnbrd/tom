@@ -40,12 +40,24 @@ const STATE_UPDATE := "update"
 ## Emitted after the story moved forward. Threads re-read their state from here.
 signal state_updated(state_index: int)
 
+## Chime played when the story moves on, pitched randomly so repeats stay alive.
+const UPDATE_SOUND := preload("res://sound/up.wav")
+const UPDATE_PITCH_JITTER := 0.5
+
 var state_index := 0
 ## thread id -> { <row key>: value, ..., "states": PackedStringArray }
 var scenario: Dictionary = {}
 
+# Lives on the autoload: the story moving on is a global event, heard in any level.
+var _update_player: AudioStreamPlayer
+
 func _init() -> void:
 	scenario = parse_scenario(SCENARIO_PATH)
+
+func _ready() -> void:
+	_update_player = AudioStreamPlayer.new()
+	_update_player.stream = UPDATE_SOUND
+	add_child(_update_player)
 
 func parse_scenario(file_path: String) -> Dictionary:
 	var file := FileAccess.open(file_path, FileAccess.READ)
@@ -106,6 +118,12 @@ func get_state(thread_name: String) -> String:
 ## Call when the player interacts with a thread. Advances the story while the
 ## thread's current cell says "update" — chained updates skip several steps.
 func update_state(thread_name: String) -> void:
+	var advanced := false
 	while get_state(thread_name) == STATE_UPDATE:
 		state_index += 1
+		advanced = true
 		state_updated.emit(state_index)
+	# Once per interaction, however many steps were chained.
+	if advanced:
+		_update_player.pitch_scale = 1.0 + randf_range(-UPDATE_PITCH_JITTER, UPDATE_PITCH_JITTER)
+		_update_player.play()
