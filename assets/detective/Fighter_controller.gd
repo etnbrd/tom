@@ -59,7 +59,7 @@ func _ready() -> void:
 	# outline is cut away where she stands in front of a prop. owned = false: the
 	# meshes live inside the imported .blend instance.
 	for node in find_children("*", "MeshInstance3D", true, false):
-		(node as MeshInstance3D).layers |= interactable_object.OUTLINE_OCCLUDER_LAYER
+		(node as MeshInstance3D).layers |= InteractableNode.OUTLINE_OCCLUDER_LAYER
 
 func _process(delta: float) -> void:
 	update_interest()
@@ -94,7 +94,7 @@ func get_animation_player()->AnimationPlayer:
 
 ## The prop the detective could examine right now, or null. States read this
 ## instead of running their own proximity checks.
-func interaction_target() -> interactable_object:
+func interaction_target() -> InteractableNode:
 	return interaction.current if interaction != null else null
 # --- Movement helpers states call -------------------------------------------
 func apply_gravity(delta: float) -> void:

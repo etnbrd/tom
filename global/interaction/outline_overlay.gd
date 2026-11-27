@@ -2,7 +2,7 @@ class_name InteractableOutline
 extends Control
 
 ## Draws the screen-space outline for whichever props are currently on
-## interactable_object.OUTLINE_LAYER -- the one in reach, or all of them while
+## InteractableNode.OUTLINE_LAYER -- the one in reach, or all of them while
 ## detective vision is held. The props decide; this only renders.
 ##
 ## The mask is a SubViewport SHARING the main World3D, with a camera culled to
@@ -45,11 +45,11 @@ func _ready() -> void:
 
 	_mask_viewport.world_3d = get_viewport().world_3d
 	_mask_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	_mask_camera.cull_mask = interactable_object.OUTLINE_LAYER
+	_mask_camera.cull_mask = InteractableNode.OUTLINE_LAYER
 
 	_occluder_viewport.world_3d = get_viewport().world_3d
 	_occluder_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	_occluder_camera.cull_mask = interactable_object.OUTLINE_OCCLUDER_LAYER
+	_occluder_camera.cull_mask = InteractableNode.OUTLINE_OCCLUDER_LAYER
 
 	_material = _rect.material as ShaderMaterial
 	_material.set_shader_parameter(&"mask_tex", _mask_viewport.get_texture())
@@ -73,9 +73,9 @@ func _warm_up() -> void:
 	_warming = true
 	await get_tree().process_frame   # let every prop's _ready() register it
 
-	var props := get_tree().get_nodes_in_group(interactable_object.GROUP)
+	var props := get_tree().get_nodes_in_group(InteractableNode.GROUP)
 	for node in props:
-		var obj := node as interactable_object
+		var obj := node as InteractableNode
 		if obj != null:
 			obj.set_revealed(true)
 
@@ -94,7 +94,7 @@ func _warm_up() -> void:
 	_mask_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_occluder_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	for node in props:
-		var obj := node as interactable_object
+		var obj := node as InteractableNode
 		if obj != null:
 			obj.set_revealed(false)
 	_warming = false
@@ -104,7 +104,7 @@ func _process(_delta: float) -> void:
 		return
 	# O(1): the props maintain the count as they join and leave the layer, so
 	# nothing is scanned here.
-	var wanted := interactable_object.outlined_count > 0
+	var wanted := InteractableNode.outlined_count > 0
 	if wanted != _active:
 		_set_active(wanted)
 	if _active:

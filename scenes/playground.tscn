@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://kv3rvt3fufdl"]
 
 [ext_resource type="PackedScene" uid="uid://c5d253ylyeysu" path="res://assets/detective/character_controller.tscn" id="1_hddm4"]
-[ext_resource type="PackedScene" uid="uid://dfrp4t6xggurr" path="res://assets/vitrine/vitrine.blend" id="2_qchbg"]
-[ext_resource type="Script" uid="uid://ctl621a8xicek" path="res://assets/vitrine/interactable_object.gd" id="3_emj6c"]
+[ext_resource type="Script" uid="uid://ctl621a8xicek" path="res://global/interaction/interactable_node.gd" id="3_emj6c"]
 [ext_resource type="Script" uid="uid://6xtbes3ndhf4" path="res://scenes/camera_3d.gd" id="3_kddj0"]
-[ext_resource type="Material" uid="uid://dn0gto8dlyc8n" path="res://assets/vitrine/glass_material.tres" id="4_2bfhc"]
 [ext_resource type="Texture2D" uid="uid://b3utk8fmvq08v" path="res://ui/dialogue/dialoguebox.png" id="4_mm0a5"]
 [ext_resource type="FontFile" uid="uid://brdg0rkpgu0ew" path="res://fonts/Jersey10-Regular.ttf" id="4_q8s1k"]
 [ext_resource type="Shader" uid="uid://css5o1sd0vcfu" path="res://scenes/vfx/cinema_grain.gdshader" id="5_grain"]
@@ -93,15 +91,10 @@ area_size = Vector2(2.3067157, 2.782374)
 visible = false
 mesh = SubResource("SphereMesh_ojiv3")
 
-[node name="vitrine" parent="." unique_id=699009294 instance=ExtResource("2_qchbg")]
+[node name="vitrine" type="Node3D" parent="." unique_id=699009294]
 transform = Transform3D(-0.99762505, 0, 0.06887829, 0, 1, 0, -0.06887829, 0, -0.99762505, 0.75160503, 2.3841858e-07, 1.7227632)
 script = ExtResource("3_emj6c")
-thread_name = "Vitrine"
-dialogue = null
-enabled = null
-
-[node name="vitrine" parent="vitrine" index="9" unique_id=432022703]
-surface_material_override/0 = ExtResource("4_2bfhc")
+thread_name = "vitrine"
 
 [node name="cameraRig" type="Node3D" parent="." unique_id=1024114958 node_paths=PackedStringArray("interest")]
 script = ExtResource("3_kddj0")

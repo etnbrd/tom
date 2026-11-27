@@ -36,7 +36,7 @@ var _closing: bool = false
 var _anchor_centre: Vector2
 
 func _ready() -> void:
-	add_to_group(interactable_object.UI_GROUP)
+	add_to_group(InteractableNode.UI_GROUP)
 	_anchor_centre = Vector2(
 		(_panel.offset_left + _panel.offset_right) * 0.5,
 		(_panel.offset_top + _panel.offset_bottom) * 0.5,
@@ -44,7 +44,7 @@ func _ready() -> void:
 	_panel.visible = false
 	# Close on walking away. Found by group and left untyped on purpose: typing
 	# it as InteractionSensor would close a class-reference cycle
-	# (DialogueUI -> InteractionSensor -> interactable_object -> DialogueUI).
+	# (DialogueUI -> InteractionSensor -> InteractableNode -> DialogueUI).
 	var sensor: Node = get_tree().get_first_node_in_group(&"interaction_sensor")
 	if sensor != null and sensor.has_signal(&"target_changed"):
 		sensor.target_changed.connect(_on_target_changed)
@@ -130,7 +130,7 @@ func _kill_tween() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
 
-func _on_target_changed(target: interactable_object) -> void:
+func _on_target_changed(target: InteractableNode) -> void:
 	# Stepping away from the prop dismisses what it had to say.
 	if target == null:
 		hide_interaction()

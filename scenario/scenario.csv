@@ -1,4 +1,4 @@
-id,Vitrine,quest
+id,vitrine,quest
 name,Vitrine,Quête
 desc,La vitrine brisée du musée,
 step,update,examiner la vitrine
