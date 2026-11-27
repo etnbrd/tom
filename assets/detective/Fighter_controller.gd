@@ -67,10 +67,11 @@ func _process(delta: float) -> void:
 	if state_machine:
 		state_machine.process_update(delta)
 func update_interest():
-	interest.position=position
+	# World space on purpose: interactables live inside imported levels (museum/...),
+	# so their local position is relative to the level, not to the scene.
+	interest.global_position=global_position
 	if(interaction.current):
-		interest.position=lerp(interaction.current.position,position,.5)
-		interest.position=lerp(position,interaction.current.position,.75)
+		interest.global_position=global_position.lerp(interaction.current.interaction_point(),.75)
 
 func _physics_process(delta: float) -> void:
 	# Refresh the input snapshot FIRST, on the fixed tick, so every state this

@@ -1,5 +1,5 @@
-id,vitrine,quest
-name,Vitrine,Quête
-desc,La vitrine brisée du musée,
-step,update,examiner la vitrine
-step,"Etrange...! Ca a été brisé de l'interieur...",trouver ce qui a brisé la vitrine
+id,vitrine,Dino,quest
+name,Vitrine,Dino,Quête
+desc,La vitrine brisée du musée,Un très vieux squelette de dinosaure,
+step,update,C'est un très beau dinosaure !,examiner la vitrine
+step,"Etrange...! Ca a été brisé de l'interieur...",C'est un très beau dinosaure !,trouver ce qui a brisé la vitrine

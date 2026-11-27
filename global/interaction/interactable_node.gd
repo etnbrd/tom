@@ -127,8 +127,9 @@ func _exit_tree() -> void:
 		_outlined = false
 		outlined_count -= 1
 
-## Where the sensor measures from. Override when the prop's origin sits far from
-## where the detective should actually stand (a long table, a wall panel).
+## Where the sensor measures reach from and the camera focuses, in world space:
+## the object's origin as set in Blender, which the import gives this node. Put
+## the origin where the focus should be (Object > Set Origin in Blender).
 func interaction_point() -> Vector3:
 	return global_position
 
