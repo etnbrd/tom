@@ -1,25 +1,13 @@
-@tool
 class_name InteractableNode
 extends Node3D
 
-## One examinable prop, built from its thread name alone: drop an InteractableNode
-## in a level, set `thread_name`, and it
-##   - instantiates the matching Blender asset, res://assets/<thread>/<thread>.blend
+## One examinable prop, wrapping whatever is modelled under it. Normally not
+## placed by hand: interactable_import.gd creates one around every Blender object
+## carrying a `thread` custom property. It
 ##   - follows the matching column of the scenario CSV (dialogue, visibility,
 ##     story progression, speaker name) — see global/scenario/scenario.gd
 ##   - registers itself for the player's InteractionSensor through a group, so
 ##     there is no wiring to do in the scene and no per-prop Area3D to author.
-##
-## Asset-wide tweaks (materials, collisions, ...) belong in the .blend's import
-## settings, so every instance gets them: the model is rebuilt at load and is
-## never saved in the level, so per-instance overrides on it would be lost.
-##
-## @tool only so the model shows in the editor viewport; nothing else runs there.
-
-## Where a thread's model lives, formatted with the thread name twice.
-const ASSET_PATH := "res://assets/%s/%s.blend"
-## Name of the instantiated model under this node.
-const MODEL_NAME := &"Model"
 
 ## Every interactable puts itself here; InteractionSensor scans it each tick.
 const GROUP := &"interactable"
@@ -43,13 +31,8 @@ const OUTLINE_OCCLUDER_LAYER := 1 << 2
 ## check O(1) instead of a group scan every frame.
 static var outlined_count := 0
 
-## Column (thread id) in the scenario CSV driving this prop, and name of its
-## asset folder and .blend. Mandatory.
-@export var thread_name: String:
-	set(value):
-		thread_name = value
-		if is_node_ready():
-			_load_model()
+## Column (thread id) in the scenario CSV driving this prop. Mandatory.
+@export var thread_name: String
 ## How close the protagonist has to be, in metres. Per-object on purpose: a vitrine
 ## reads from further away than a key dropped on the floor.
 @export var interact_radius := 2.0
@@ -73,13 +56,9 @@ var _outlined := false
 
 func _ready() -> void:
 	assert(not thread_name.is_empty(), "%s: interactable without a thread_name." % get_path())
-	_load_model()
-	if Engine.is_editor_hint():
-		return
-
 	add_to_group(GROUP)
-	# owned = false: the meshes belong to the instantiated model, not to the
-	# scene this node sits in, so the default filter would return nothing.
+	# owned = false: the meshes belong to the imported scene, not to the scene
+	# this node is instanced in, so the default filter would return nothing.
 	for node in find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(node as MeshInstance3D)
 
@@ -87,26 +66,6 @@ func _ready() -> void:
 	Scenario.get_thread(thread_name)
 	Scenario.state_updated.connect(_on_scenario_updated)
 	_on_scenario_updated(Scenario.state_index)
-
-## (Re)builds the model child from the thread name.
-func _load_model() -> void:
-	var old := get_node_or_null(NodePath(MODEL_NAME))
-	if old != null:
-		remove_child(old)
-		old.queue_free()
-
-	var path := ASSET_PATH % [thread_name, thread_name]
-	if Engine.is_editor_hint() and not ResourceLoader.exists(path):
-		# Tolerated while typing the name in the inspector; asserted at runtime.
-		push_warning("%s: no asset at %s" % [name, path])
-		return
-	assert(ResourceLoader.exists(path), "%s: no asset for thread '%s' at %s" % [get_path(), thread_name, path])
-
-	var model := (load(path) as PackedScene).instantiate()
-	model.name = MODEL_NAME
-	# No owner on purpose: the model is rebuilt from the thread name on every
-	# load, so it must not be saved into the level (nor listed in the scene dock).
-	add_child(model)
 
 ## Re-reads this prop's cell for the current story step.
 func _on_scenario_updated(_state_index: int) -> void:
