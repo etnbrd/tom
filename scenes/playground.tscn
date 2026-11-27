@@ -68,6 +68,7 @@ environment = SubResource("Environment_kddj0")
 shape = SubResource("WorldBoundaryShape3D_ojiv3")
 
 [node name="CharacterBody3D" parent="." unique_id=1022291502 node_paths=PackedStringArray("interest") instance=ExtResource("1_hddm4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.439643, 0, -1.5371318)
 interest = NodePath("../interest")
 
 [node name="AreaLight3D2" type="AreaLight3D" parent="." unique_id=114696559]
@@ -91,6 +92,7 @@ visible = false
 mesh = SubResource("SphereMesh_ojiv3")
 
 [node name="cameraRig" type="Node3D" parent="." unique_id=1024114958 node_paths=PackedStringArray("interest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.439643, 0, -1.5371318)
 script = ExtResource("3_kddj0")
 interest = NodePath("../interest")
 run_lead_distance = 5.0
