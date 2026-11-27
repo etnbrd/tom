@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://kv3rvt3fufdl"]
+
+[ext_resource type="PackedScene" uid="uid://c5d253ylyeysu" path="res://assets/detective/character_controller.tscn" id="1_hddm4"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ojiv3"]
+
+[node name="Node3D" type="Node3D" unique_id=463412988]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1576909611]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2069451250]
+shape = SubResource("WorldBoundaryShape3D_ojiv3")
+
+[node name="CharacterBody3D" parent="." unique_id=1022291502 instance=ExtResource("1_hddm4")]

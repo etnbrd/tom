@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dn0gto8dlyc8n"]
+
+[resource]
+resource_name = "Material.001"
+transparency = 1
+albedo_color = Color(0.629, 0.7215, 0.74, 0.42352942)
+roughness = 0.15
+refraction_enabled = true
+refraction_scale = 0.01

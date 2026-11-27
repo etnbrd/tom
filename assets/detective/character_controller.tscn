@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://c5d253ylyeysu"]
+
+[ext_resource type="Script" uid="uid://biq1ekktxa4x" path="res://assets/detective/Fighter_controller.gd" id="1_jvsha"]
+[ext_resource type="PackedScene" uid="uid://bx2o22lkjcel2" path="res://assets/detective/chara_anim.blend" id="2_rn0sw"]
+[ext_resource type="Script" uid="uid://btiqy171l54gu" path="res://assets/detective/FighterAnimator.gd" id="3_4w5ni"]
+[ext_resource type="Script" uid="uid://chg8syysnx0vq" path="res://global/FSM/StateMachine.gd" id="3_g162o"]
+[ext_resource type="Script" uid="uid://dorc4xlkimk02" path="res://assets/detective/IdleState.gd" id="4_a8gqy"]
+[ext_resource type="Script" uid="uid://3dumpngna13h" path="res://assets/detective/walkState.gd" id="6_ctj4q"]
+[ext_resource type="Script" uid="uid://b7a4rxj7m2vg0" path="res://assets/detective/stopState.gd" id="7_ta4o2"]
+[ext_resource type="Script" uid="uid://ddrs2gy62wq1o" path="res://assets/detective/runState.gd" id="7_wf6cv"]
+[ext_resource type="Script" uid="uid://d4ltdmj1s1so4" path="res://assets/detective/jumpState.gd" id="9_3ngil"]
+[ext_resource type="Script" uid="uid://cn32ciengu0wv" path="res://assets/detective/actionState.gd" id="9_8b7or"]
+[ext_resource type="Script" uid="uid://drg0exwp1j52n" path="res://global/interaction/interaction_sensor.gd" id="10_sensor"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ojiv3"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fwvql"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_min = 1.0728835e-05
+angle_max = 368.2
+use_rotation_3d = true
+rotation_3d_min = Vector3(0, 0, 0)
+rotation_3d_max = Vector3(360, 360, 360)
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 5.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 9.999984
+scale_min = 0.5
+collision_mode = 2
+
+[sub_resource type="PrismMesh" id="PrismMesh_ojiv3"]
+size = Vector3(0.07, 0.07, 0.07)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1022291502 node_paths=PackedStringArray("collision_shape", "skeleton")]
+script = ExtResource("1_jvsha")
+collision_shape = NodePath("CollisionShape3D")
+skeleton = NodePath("chara_anim/Armature/Skeleton3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=451900205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_ojiv3")
+
+[node name="chara_anim" parent="." unique_id=509297917 instance=ExtResource("2_rn0sw")]
+transform = Transform3D(1.905, 0, 0, 0, 1.905, 0, 0, 0, 1.905, 0, 0, 0)
+
+[node name="Skeleton3D" parent="chara_anim/Armature" parent_id_path=PackedInt32Array(509297917, 1679516417) index="0" unique_id=836465796]
+bones/1/position = Vector3(-0.011637926, 0.3045537, 0.1104618)
+bones/1/rotation = Quaternion(0.18330269, -0.038799662, 0.004356271, 0.9822809)
+bones/2/rotation = Quaternion(0.092787325, -0.0011639894, -0.018128542, 0.9955203)
+bones/3/rotation = Quaternion(0.025718784, 0.00013740924, -0.02791734, 0.9992793)
+bones/4/rotation = Quaternion(0.02585917, -0.00089507014, -0.027672421, 0.9992821)
+bones/5/rotation = Quaternion(-0.023803972, -0.0021499163, 0.01077529, 0.99965626)
+bones/6/rotation = Quaternion(-0.13332146, 0.061082207, -0.008162228, 0.98915505)
+bones/8/rotation = Quaternion(-0.4979444, -0.5287151, 0.37995517, -0.5728402)
+bones/9/rotation = Quaternion(0.29693368, -0.5299089, 0.2490363, 0.7543261)
+bones/10/rotation = Quaternion(-0.0145312175, 0.0042244643, 0.7438252, 0.66820294)
+bones/12/rotation = Quaternion(0.619844, -0.45420066, 0.45392907, 0.45104727)
+bones/13/rotation = Quaternion(-0.14157647, 0.3506097, -0.22882062, 0.8970341)
+bones/14/rotation = Quaternion(-0.029374298, -0.0023586825, -0.7317424, 0.680944)
+bones/16/rotation = Quaternion(-0.03676281, 0.50639176, 0.8601292, 0.04892636)
+bones/17/rotation = Quaternion(-0.6841875, -0.020746667, 0.054918308, 0.7269395)
+bones/18/rotation = Quaternion(0.85088813, 0.040254615, 0.03975616, 0.52229154)
+bones/19/rotation = Quaternion(0.17078613, -0.007974916, -0.05890475, 0.98351353)
+bones/21/rotation = Quaternion(0.031570602, 0.5250247, 0.8490764, -0.049211472)
+bones/22/rotation = Quaternion(-0.6749228, 0.02430297, -0.11186793, 0.72895414)
+bones/23/rotation = Quaternion(0.8359656, -0.027179819, 0.012360072, 0.54796904)
+bones/24/rotation = Quaternion(0.16349016, 0.00998189, 0.060131077, 0.9846602)
+
+[node name="AnimationPlayer" parent="chara_anim" index="1" unique_id=2082608079]
+root_motion_track = NodePath("Armature/Skeleton3D:root")
+script = ExtResource("3_4w5ni")
+
+[node name="InteractionSensor" type="Node3D" parent="." unique_id=1623438109 groups=["interaction_sensor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("10_sensor")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1623438108]
+script = ExtResource("3_g162o")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=2147462983]
+script = ExtResource("4_a8gqy")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=634911105]
+script = ExtResource("6_ctj4q")
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=1961986652]
+script = ExtResource("7_wf6cv")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1567003275]
+script = ExtResource("9_3ngil")
+
+[node name="Stop" type="Node" parent="StateMachine" unique_id=789320284]
+script = ExtResource("7_ta4o2")
+
+[node name="Action" type="Node" parent="StateMachine" unique_id=115600643]
+script = ExtResource("9_8b7or")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1801157024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24303222, -0.106251836)
+emitting = false
+explosiveness = 0.2
+process_material = SubResource("ParticleProcessMaterial_fwvql")
+draw_pass_1 = SubResource("PrismMesh_ojiv3")
+
+[editable path="chara_anim"]
