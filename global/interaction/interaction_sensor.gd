@@ -12,7 +12,7 @@ extends Node3D
 
 ## Emitted whenever the winning candidate changes, including to null when the
 ## detective walks away. Drive the prompt/hint UI off this.
-signal target_changed(target: interactable_object)
+signal target_changed(target: InteractableNode)
 
 ## How far off the facing direction a prop may sit and still be considered.
 ## 1.0 = must be dead ahead, 0.0 = a 90° cone, -1.0 = ignore facing entirely.
@@ -27,20 +27,20 @@ signal target_changed(target: interactable_object)
 @export var reveal_action: StringName = &"zoomout"
 
 ## The best candidate right now, or null. Read it, do not assign it.
-var current: interactable_object = null
+var current: InteractableNode = null
 
 var _revealing := false
 
 func _physics_process(_delta: float) -> void:
 	_update_reveal()
-	var best: interactable_object = null
+	var best: InteractableNode = null
 	# Nearest wins, so track the smallest squared distance seen so far.
 	var best_dist_sq := INF
 	var origin := global_position
 	var forward := global_basis.z
 
-	for node in get_tree().get_nodes_in_group(interactable_object.GROUP):
-		var obj := node as interactable_object
+	for node in get_tree().get_nodes_in_group(InteractableNode.GROUP):
+		var obj := node as InteractableNode
 		if obj == null or not obj.enabled:
 			continue
 
@@ -77,7 +77,7 @@ func _update_reveal() -> void:
 	if wanted == _revealing:
 		return
 	_revealing = wanted
-	for node in get_tree().get_nodes_in_group(interactable_object.GROUP):
-		var obj := node as interactable_object
+	for node in get_tree().get_nodes_in_group(InteractableNode.GROUP):
+		var obj := node as InteractableNode
 		if obj != null and obj.enabled:
 			obj.set_revealed(wanted)

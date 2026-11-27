@@ -1,9 +1,25 @@
+@tool
+class_name InteractableNode
 extends Node3D
-class_name interactable_object
 
-## One examinable prop. Drop this on the prop's root and it registers itself —
-## the player's InteractionSensor discovers it through the group, so there is no
-## wiring to do in the scene and no per-prop Area3D to author.
+## One examinable prop, built from its thread name alone: drop an InteractableNode
+## in a level, set `thread_name`, and it
+##   - instantiates the matching Blender asset, res://assets/<thread>/<thread>.blend
+##   - follows the matching column of the scenario CSV (dialogue, visibility,
+##     story progression, speaker name) — see global/scenario/scenario.gd
+##   - registers itself for the player's InteractionSensor through a group, so
+##     there is no wiring to do in the scene and no per-prop Area3D to author.
+##
+## Asset-wide tweaks (materials, collisions, ...) belong in the .blend's import
+## settings, so every instance gets them: the model is rebuilt at load and is
+## never saved in the level, so per-instance overrides on it would be lost.
+##
+## @tool only so the model shows in the editor viewport; nothing else runs there.
+
+## Where a thread's model lives, formatted with the thread name twice.
+const ASSET_PATH := "res://assets/%s/%s.blend"
+## Name of the instantiated model under this node.
+const MODEL_NAME := &"Model"
 
 ## Every interactable puts itself here; InteractionSensor scans it each tick.
 const GROUP := &"interactable"
@@ -27,21 +43,26 @@ const OUTLINE_OCCLUDER_LAYER := 1 << 2
 ## check O(1) instead of a group scan every frame.
 static var outlined_count := 0
 
-## How close the detective has to be, in metres. Per-object on purpose: a vitrine
+## Column (thread id) in the scenario CSV driving this prop, and name of its
+## asset folder and .blend. Mandatory.
+@export var thread_name: String:
+	set(value):
+		thread_name = value
+		if is_node_ready():
+			_load_model()
+## How close the protagonist has to be, in metres. Per-object on purpose: a vitrine
 ## reads from further away than a key dropped on the floor.
 @export var interact_radius := 2.0
-## Column (thread id) in the scenario CSV driving this prop — see
-## global/scenario/scenario.gd. Mandatory: its cells drive the dialogue,
-## visibility and story progression, and its "name" row the speaker.
-@export var thread_name: String
 @export var icon: CompressedTexture2D
-@export_multiline var dialogue: String = "Etrange...\nCa a été brisé\npar l'interieur..."
-## Uncheck to leave a prop in the scene but temporarily not examinable.
-@export var enabled := true
 
 ## Fires after the prop has been examined — hang case/quest logic off this
 ## without the prop having to know anything about it.
-signal interacted(obj: interactable_object)
+signal interacted(obj: InteractableNode)
+
+## What the prop says when examined; driven by the scenario.
+var dialogue := ""
+## False while the scenario hides the prop; the sensor skips it.
+var enabled := true
 
 var _meshes: Array[MeshInstance3D] = []
 # Two independent reasons to be outlined. Colour and width are global and live
@@ -51,22 +72,45 @@ var _revealed := false
 var _outlined := false
 
 func _ready() -> void:
+	assert(not thread_name.is_empty(), "%s: interactable without a thread_name." % get_path())
+	_load_model()
+	if Engine.is_editor_hint():
+		return
+
 	add_to_group(GROUP)
-	# owned = false: the meshes come from the imported .blend instance, so they
-	# are not owned by the scene this script sits in and the default filter
-	# would return nothing.
+	# owned = false: the meshes belong to the instantiated model, not to the
+	# scene this node sits in, so the default filter would return nothing.
 	for node in find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(node as MeshInstance3D)
 
-	assert(not thread_name.is_empty(), "%s: interactable without a thread_name." % get_path())
 	# get_thread() asserts the thread exists in the scenario.
 	Scenario.get_thread(thread_name)
 	Scenario.state_updated.connect(_on_scenario_updated)
 	_on_scenario_updated(Scenario.state_index)
 
+## (Re)builds the model child from the thread name.
+func _load_model() -> void:
+	var old := get_node_or_null(NodePath(MODEL_NAME))
+	if old != null:
+		remove_child(old)
+		old.queue_free()
+
+	var path := ASSET_PATH % [thread_name, thread_name]
+	if Engine.is_editor_hint() and not ResourceLoader.exists(path):
+		# Tolerated while typing the name in the inspector; asserted at runtime.
+		push_warning("%s: no asset at %s" % [name, path])
+		return
+	assert(ResourceLoader.exists(path), "%s: no asset for thread '%s' at %s" % [get_path(), thread_name, path])
+
+	var model := (load(path) as PackedScene).instantiate()
+	model.name = MODEL_NAME
+	# No owner on purpose: the model is rebuilt from the thread name on every
+	# load, so it must not be saved into the level (nor listed in the scene dock).
+	add_child(model)
+
 ## Re-reads this prop's cell for the current story step.
 func _on_scenario_updated(_state_index: int) -> void:
-	var state := Scenario.get_state(thread_name)
+	var state: String = Scenario.get_state(thread_name)
 	match state:
 		Scenario.STATE_KEEP, Scenario.STATE_UPDATE:
 			# Keep the previous line. "update" is not a line either: it only means
@@ -79,6 +123,7 @@ func _on_scenario_updated(_state_index: int) -> void:
 			dialogue = state
 
 ## Hides the prop and takes it out of the sensor's candidates, or brings it back.
+## Disabling processing also pulls the model's collision bodies out of physics.
 func _set_present(on: bool) -> void:
 	visible = on
 	enabled = on
