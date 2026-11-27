@@ -1,0 +1,5 @@
+id,Vitrine,quest
+name,Vitrine,Quête
+desc,La vitrine brisée du musée,
+step,update,examiner la vitrine
+step,"Etrange...! Ca a été brisé de l'interieur...",trouver ce qui a brisé la vitrine

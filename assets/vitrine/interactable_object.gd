@@ -30,12 +30,12 @@ static var outlined_count := 0
 ## How close the detective has to be, in metres. Per-object on purpose: a vitrine
 ## reads from further away than a key dropped on the floor.
 @export var interact_radius := 2.0
-## Which case file / thread this belongs to. Also the fallback speaker label.
+## Column (thread id) in the scenario CSV driving this prop — see
+## global/scenario/scenario.gd. Mandatory: its cells drive the dialogue,
+## visibility and story progression, and its "name" row the speaker.
 @export var thread_name: String
 @export var icon: CompressedTexture2D
 @export_multiline var dialogue: String = "Etrange...\nCa a été brisé\npar l'interieur..."
-## Speaker shown above the text; falls back to thread_name when left empty.
-@export var character_name: String = ""
 ## Uncheck to leave a prop in the scene but temporarily not examinable.
 @export var enabled := true
 
@@ -57,6 +57,37 @@ func _ready() -> void:
 	# would return nothing.
 	for node in find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(node as MeshInstance3D)
+
+	assert(not thread_name.is_empty(), "%s: interactable without a thread_name." % get_path())
+	# get_thread() asserts the thread exists in the scenario.
+	Scenario.get_thread(thread_name)
+	Scenario.state_updated.connect(_on_scenario_updated)
+	_on_scenario_updated(Scenario.state_index)
+
+## Re-reads this prop's cell for the current story step.
+func _on_scenario_updated(_state_index: int) -> void:
+	var state := Scenario.get_state(thread_name)
+	match state:
+		Scenario.STATE_KEEP, Scenario.STATE_UPDATE:
+			# Keep the previous line. "update" is not a line either: it only means
+			# talking to us now moves the story on (see interact()).
+			_set_present(true)
+		Scenario.STATE_INVISIBLE:
+			_set_present(false)
+		_:
+			_set_present(true)
+			dialogue = state
+
+## Hides the prop and takes it out of the sensor's candidates, or brings it back.
+func _set_present(on: bool) -> void:
+	visible = on
+	enabled = on
+	process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
+	if not on:
+		# Drop any outline now: the sensor only ever touches enabled props, so it
+		# would never clear this one and outlined_count would stay above zero.
+		set_highlighted(false)
+		set_revealed(false)
 
 ## Called by InteractionSensor when this prop becomes (or stops being) the
 ## current target.
@@ -98,9 +129,12 @@ func interaction_point() -> Vector3:
 	return global_position
 
 func speaker() -> String:
-	return character_name if not character_name.is_empty() else thread_name
+	return Scenario.get_thread_label(thread_name)
 
 func interact() -> void:
+	# Advance the story first: if this thread's cell says "update", every thread
+	# re-reads its state, us included, so we say the line of the NEW step.
+	Scenario.update_state(thread_name)
 	# Looked up lazily rather than @onready so a UI that appears after the props
 	# (a scene transition, a deferred HUD) still resolves.
 	var ui := get_tree().get_first_node_in_group(UI_GROUP)
