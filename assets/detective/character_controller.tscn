@@ -40,7 +40,7 @@ collision_shape = NodePath("CollisionShape3D")
 skeleton = NodePath("chara_anim/Armature/Skeleton3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=451900205]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_ojiv3")
 
 [node name="chara_anim" parent="." unique_id=509297917 instance=ExtResource("2_rn0sw")]
