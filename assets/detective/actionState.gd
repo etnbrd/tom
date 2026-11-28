@@ -39,6 +39,14 @@ func check_transition() -> bool:
 	if input == null:
 		return false
 
+	# She stays here while reacting (action_Reacting loops), so presses must be
+	# handled here too: interact() skips the typing, or talks again once the line
+	# is fully shown — the same as pressing from Idle.
+	if input.just_pressed("action"):
+		var target := fighter.interaction_target()
+		if target != null:
+			target.interact()
+
 	if input.move.length() > 0.1:
 		finished.emit("Walk")
 		return true

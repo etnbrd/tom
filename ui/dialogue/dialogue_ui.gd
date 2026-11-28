@@ -5,7 +5,8 @@ extends Control
 ## a NodePath, so nothing in the 3D scene depends on this tree's shape.
 
 ## Optional children — add them under MarginContainer when you want a speaker
-## line or the prop's icon, and this picks them up with no code change.
+## line or the prop's icon, and this fills them in. The panel is sized from the
+## text alone (see _fit_to_content), so account for them there if you add them.
 const SPEAKER_PATH := ^"DialogueRect/MarginContainer/VBox/Speaker"
 const ICON_PATH := ^"DialogueRect/MarginContainer/VBox/Icon"
 
@@ -51,9 +52,9 @@ const SENTENCE_CHARS := ".!?…\n"
 
 var _tween: Tween
 var _closing: bool = false
-## Bumped to cancel the typing loop in flight: a new line, or the panel closing.
-var _typing_run := 0
-var _typing := false
+## The typing animation in flight, if any. Killing it cancels the typing: a killed
+## tween runs none of its remaining steps, nor its `finished`.
+var _type_tween: Tween
 var _talking: AudioStreamPlayer
 ## Where the panel sits, as the centre of the rect the scene authored, so it
 ## grows evenly in every direction instead of drifting off one edge. Held as an
@@ -68,6 +69,10 @@ func _ready() -> void:
 		(_panel.offset_top + _panel.offset_bottom) * 0.5,
 	)
 	_panel.visible = false
+	# Lay the WHOLE text out, then hide the characters not typed yet. The default
+	# (before shaping) lays out the visible part only: lines appear one by one and
+	# line breaks can move while typing.
+	_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	_talking = AudioStreamPlayer.new()
 	_talking.stream = talking_sound
 	_talking.volume_db = talking_volume_db
@@ -93,35 +98,46 @@ func display_interaction(speaker: String, text: String, icon: Texture2D = null) 
 
 ## Reveals the label one character at a time, at an irregular, human pace. The
 ## panel was already sized for the full text, and the label lays the full text
-## out before hiding characters, so nothing moves while typing.
+## out before hiding characters (VC_CHARS_AFTER_SHAPING), so nothing moves while
+## typing.
 func _type_text() -> void:
-	_typing_run += 1
-	var run := _typing_run
+	_stop_typing()
 	var text := _label.text
+	# A tween with no steps is an error, and there is nothing to type anyway.
+	if text.is_empty():
+		_label.visible_characters = -1
+		return
 	_label.visible_characters = 0
-	_typing = true
-	_play_talking()
+	# The whole line is laid out upfront: one random pause, then one more
+	# character, per keystroke.
+	_type_tween = create_tween()
 	for i in text.length():
-		await get_tree().create_timer(_keystroke_delay(text[i - 1] if i > 0 else "")).timeout
-		if run != _typing_run:
-			# Superseded: a new line took over the sound, or the panel stopped it.
-			return
-		_label.visible_characters = i + 1
+		_type_tween.tween_interval(_keystroke_delay(text[i - 1] if i > 0 else ""))
+		_type_tween.tween_callback(_label.set_visible_characters.bind(i + 1))
+	_type_tween.finished.connect(_finish_typing)
+	_play_talking()
+
+## Cancels the typing in flight, leaving the text as far as it got.
+func _stop_typing() -> void:
+	if _type_tween != null:
+		_type_tween.kill()
+		_type_tween = null
+	_talking.stop()
+
+## The line is fully shown, whether typed to the end or skipped.
+func _finish_typing() -> void:
+	_type_tween = null
 	_label.visible_characters = -1
-	_stop_talking()
+	_talking.stop()
 
 ## Starts the murmur somewhere in its first part, so it has room to run.
 func _play_talking() -> void:
 	var length := talking_sound.get_length()
 	_talking.play(randf_range(0.0, length * 0.5))
 
-func _stop_talking() -> void:
-	_typing = false
-	_talking.stop()
-
 ## A long line can outlast the clip: pick it up again elsewhere.
 func _on_talking_finished() -> void:
-	if _typing:
+	if is_typing():
 		_play_talking()
 
 ## How long to wait before typing the next character, given the previous one.
@@ -137,12 +153,21 @@ func _keystroke_delay(previous: String) -> float:
 		delay += randf_range(0.0, hesitation_max)
 	return delay
 
+func is_typing() -> bool:
+	return _type_tween != null and _type_tween.is_running()
+
+## Shows the whole line at once, cutting the typing animation short.
+func skip_typing() -> void:
+	if not is_typing():
+		return
+	_stop_typing()
+	_finish_typing()
+
 func hide_interaction() -> void:
 	if not _panel.visible or _closing:
 		return
 	_closing = true
-	_typing_run += 1
-	_stop_talking()
+	_stop_typing()
 	_kill_tween()
 	# Scale around the middle so the panel collapses onto itself.
 	_panel.pivot_offset = _panel.size * 0.5
@@ -156,9 +181,8 @@ func is_open() -> bool:
 	return _panel.visible and not _closing
 
 func _fit_to_content() -> void:
-	# Measure the text straight from the font: a Label only reports the height of
-	# wrapped text once it has been laid out at its final width, which is a frame
-	# too late for the pop to start at the right size.
+	# Width from the font: a wrapping Label cannot tell how wide it would like to
+	# be, only how tall it is at a given width.
 	var font: Font = _label.get_theme_font(&"font")
 	var font_size: int = _label.get_theme_font_size(&"font_size")
 	var padding := Vector2(
@@ -177,10 +201,12 @@ func _fit_to_content() -> void:
 		)
 	else:
 		_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	# Pinning the measured size on the label lets MarginContainer do the rest of
-	# the arithmetic, so an added speaker line or icon widens the panel for free.
-	_label.custom_minimum_size = text_size.ceil()
-	var target := _content.get_combined_minimum_size().max(MIN_SIZE)
+	var width := ceilf(text_size.x)
+	_label.size.x = width
+	var label_size := Vector2(width, _label.get_minimum_size().y)
+	# Pinned so the container lays the label out at the width it was measured at.
+	_label.custom_minimum_size = label_size
+	var target := (label_size + padding).max(MIN_SIZE)
 	var half := target * 0.5
 	_panel.offset_left = _anchor_centre.x - half.x
 	_panel.offset_right = _anchor_centre.x + half.x

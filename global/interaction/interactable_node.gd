@@ -137,12 +137,17 @@ func speaker() -> String:
 	return Scenario.get_thread_label(thread_name)
 
 func interact() -> void:
-	# Advance the story first: if this thread's cell says "update", every thread
-	# re-reads its state, us included, so we say the line of the NEW step.
-	Scenario.update_state(thread_name)
 	# Looked up lazily rather than @onready so a UI that appears after the props
 	# (a scene transition, a deferred HUD) still resolves.
 	var ui := get_tree().get_first_node_in_group(UI_GROUP)
+	# Pressing action while the line is still typing only reveals it in full:
+	# no story update, no restart of the same line.
+	if ui != null and ui.has_method(&"is_typing") and ui.is_typing():
+		ui.skip_typing()
+		return
+	# Advance the story first: if this thread's cell says "update", every thread
+	# re-reads its state, us included, so we say the line of the NEW step.
+	Scenario.update_state(thread_name)
 	if ui != null and ui.has_method(&"display_interaction"):
 		ui.display_interaction(speaker(), dialogue, icon)
 	interacted.emit(self)
