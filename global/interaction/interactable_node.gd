@@ -38,6 +38,22 @@ static var outlined_count := 0
 @export var interact_radius := 2.0
 @export var icon: CompressedTexture2D
 
+@export_group("Animation")
+## Scene holding the animations to play on this prop's skeleton (e.g.
+## animations_perso.blend, shared by every character rigged with the same bone
+## names). Leave empty for props that do not move.
+@export var animations: PackedScene
+## Looped the rest of the time.
+@export var idle_animation: StringName = &"Idle"
+## Looped while the detective is talking to this prop.
+@export var action_animation: StringName = &"action"
+## Cross-fade between the two, in seconds.
+@export var animation_blend := 0.3
+
+## Animation libraries already read, by source scene path: each source is
+## instantiated once, then its library is shared by every prop using it.
+static var _libraries: Dictionary = {}
+
 ## Fires after the prop has been examined — hang case/quest logic off this
 ## without the prop having to know anything about it.
 signal interacted(obj: InteractableNode)
@@ -48,6 +64,7 @@ var dialogue := ""
 var enabled := true
 
 var _meshes: Array[MeshInstance3D] = []
+var _animation_player: AnimationPlayer
 # Two independent reasons to be outlined. Colour and width are global and live
 # on the InteractableOutline node, since one screen-space pass draws them all.
 var _in_reach := false
@@ -61,6 +78,8 @@ func _ready() -> void:
 	# this node is instanced in, so the default filter would return nothing.
 	for node in find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(node as MeshInstance3D)
+	if animations != null:
+		_setup_animations()
 
 	# get_thread() asserts the thread exists in the scenario.
 	Scenario.get_thread(thread_name)
@@ -100,6 +119,9 @@ func set_highlighted(on: bool) -> void:
 		return
 	_in_reach = on
 	_refresh_outline()
+	if not on:
+		# Walking away ends the conversation (the dialogue closes too).
+		_play_animation(idle_animation)
 
 ## Called by InteractionSensor while detective vision is held.
 func set_revealed(on: bool) -> void:
@@ -153,11 +175,53 @@ func interact() -> bool:
 			return true
 		if ui.is_open():
 			ui.hide_interaction()
+			_play_animation(idle_animation)
 			return false
 	# Advance the story first: if this thread's cell says "update", every thread
 	# re-reads its state, us included, so we say the line of the NEW step.
 	Scenario.update_state(thread_name)
 	if ui != null:
 		ui.display_interaction(speaker(), dialogue, icon)
+	_play_animation(action_animation)
 	interacted.emit(self)
 	return ui != null
+
+## Gives the model's skeleton an AnimationPlayer playing `animations`, starting
+## on the idle loop at a random point so characters do not move in sync.
+func _setup_animations() -> void:
+	var skeletons := find_children("*", "Skeleton3D", true, false)
+	assert(skeletons.size() == 1, "%s: animations need exactly one Skeleton3D in the model, found %d." % [get_path(), skeletons.size()])
+	var skeleton: Skeleton3D = skeletons[0]
+	var library := _library_from(animations)
+	assert(library.has_animation(idle_animation), "%s: no animation '%s' in %s." % [get_path(), idle_animation, animations.resource_path])
+	assert(library.has_animation(action_animation), "%s: no animation '%s' in %s." % [get_path(), action_animation, animations.resource_path])
+
+	# Tracks target the skeleton by a path relative to the source's root (e.g.
+	# "Armature/Skeleton3D:hips"): root the player at the ancestor from which
+	# that same path reaches OUR skeleton, whatever the model's structure above.
+	var idle := library.get_animation(idle_animation)
+	var skeleton_path := NodePath(String(idle.track_get_path(0)).get_slice(":", 0))
+	var root: Node = skeleton.get_parent()
+	while root != self and root.get_node_or_null(skeleton_path) != skeleton:
+		root = root.get_parent()
+	assert(root.get_node_or_null(skeleton_path) == skeleton, "%s: the animations target '%s', which does not lead to %s." % [get_path(), skeleton_path, skeleton.get_path()])
+
+	_animation_player = AnimationPlayer.new()
+	root.add_child(_animation_player)
+	_animation_player.root_node = _animation_player.get_path_to(root)
+	_animation_player.add_animation_library(&"", library)
+	_animation_player.play(idle_animation)
+	_animation_player.seek(randf() * idle.length, true)
+
+static func _library_from(source: PackedScene) -> AnimationLibrary:
+	if not _libraries.has(source.resource_path):
+		var instance := source.instantiate()
+		var players := instance.find_children("*", "AnimationPlayer", true, false)
+		assert(players.size() == 1, "%s: expects exactly one AnimationPlayer, found %d." % [source.resource_path, players.size()])
+		_libraries[source.resource_path] = (players[0] as AnimationPlayer).get_animation_library(&"")
+		instance.free()
+	return _libraries[source.resource_path]
+
+func _play_animation(animation: StringName) -> void:
+	if _animation_player != null and _animation_player.current_animation != animation:
+		_animation_player.play(animation, animation_blend)

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dg2bg2y2li0fx" path="res://assets/museum/doors.blend" id="14_5r0we"]
 [ext_resource type="Script" uid="uid://c0r3im2dde62q" path="res://global/interaction/proximity_animator.gd" id="14_srbig"]
 [ext_resource type="PackedScene" uid="uid://58yfup11eoca" path="res://assets/analyseur.blend" id="analyseur_blend"]
+[ext_resource type="PackedScene" uid="uid://bc81n5qst0uap" path="res://assets/persos/animations_perso.blend" id="anim_perso"]
 [ext_resource type="PackedScene" uid="uid://dkxntvtd1gxhd" path="res://assets/dino.blend" id="dino_blend"]
 [ext_resource type="PackedScene" uid="uid://crvt32vma0so4" path="res://assets/persos/directeur.blend" id="directeur_blend"]
 [ext_resource type="Script" uid="uid://ctl621a8xicek" path="res://global/interaction/interactable_node.gd" id="int_node"]
@@ -42,7 +43,7 @@ bottom_radius = 0.4
 height = 0.04
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fi5hc"]
-size = Vector3(1, 0.9147949, 1)
+size = Vector3(1, 0.9147949, 1.7592773)
 
 [sub_resource type="StandardMaterial3D" id="Mat_debug_portal"]
 transparency = 1
@@ -63,6 +64,48 @@ shader_parameter/vignette_start = 0.45
 shader_parameter/vignette_end = 1.0
 shader_parameter/vignette_roundness = 1.0
 
+[sub_resource type="Animation" id="Animation_re8wp"]
+resource_name = "in"
+length = 0.75
+tracks/0/type = "rotation_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:Bone")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.033333335, 1, 0, 0, 0, 1, 0.06666667, 1, 0, 0, 0.0122269755, 0.99992526, 0.1, 1, 0, 0, 0.045711417, 0.9989548, 0.13333334, 1, 0, 0, 0.10603158, 0.99436283, 0.16666667, 1, 0, 0, 0.19490008, 0.9808231, 0.2, 1, 0, 0, 0.32448527, 0.9458907, 0.23333333, 1, 0, 0, 0.47643432, 0.8792101, 0.26666668, 1, 0, 0, 0.6328099, 0.77430725, 0.3, 1, 0, 0, 0.7353554, 0.67768174, 0.33333334, 1, 0, 0, 0.70961607, 0.7045886, 0.36666667, 1, 0, 0, 0.6634866, 0.7481882, 0.4, 1, 0, 0, 0.6350965, 0.7724329, 0.43333334, 1, 0, 0, 0.62728286, 0.7787915, 0.46666667, 1, 0, 0, 0.6408836, 0.767638, 0.5, 1, 0, 0, 0.67472494, 0.73806936, 0.53333336, 1, 0, 0, 0.7299065, 0.683547, 0.56666666, 1, 0, 0, 0.7476535, 0.6640891, 0.6, 1, 0, 0, 0.7461739, 0.6657511, 0.6333333, 1, 0, 0, 0.7426053, 0.6697293, 0.6666667, 1, 0, 0, 0.7556715, 0.65495086, 0.7, 1, 0, 0, 0.76264775, 0.64681405, 0.73333335, 1, 0, 0, 0.76864326, 0.63967776, 0.75, 1, 0, 0, 0.77146775, 0.63626844)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:Bone.001")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.7071067, -2.1771502e-08, -0.7071068, 3.1959168e-08, 0.033333335, 1, 0.7071067, -2.1771502e-08, -0.7071068, 3.1959168e-08, 0.06666667, 1, 0.7070489, -0.009044936, -0.707049, -0.009044886, 0.1, 1, -0.7062937, 0.03389973, 0.70629376, 0.033899684, 0.13333334, 1, -0.7026966, 0.07885112, 0.7026966, 0.07885109, 0.16666667, 1, -0.6920051, 0.14535794, 0.69200516, 0.14535794, 0.2, 1, -0.664065, 0.2429355, 0.66406506, 0.2429355, 0.23333333, 1, -0.61049163, 0.35679126, 0.61049163, 0.35679126, 0.26666668, 1, -0.52684206, 0.47163266, 0.5268421, 0.47163272, 0.3, 1, -0.45054007, 0.5449895, 0.45054013, 0.54498965, 0.33333334, 1, -0.4715544, 0.5269122, 0.4715544, 0.5269122, 0.36666667, 1, -0.5058891, 0.49404064, 0.5058892, 0.4940407, 0.4, 1, -0.52507454, 0.47359985, 0.52507454, 0.47359985, 0.43333334, 1, -0.53011906, 0.46794635, 0.53011906, 0.46794635, 0.46666667, 1, -0.5212747, 0.477779, 0.5212747, 0.47777903, 0.5, 1, -0.4978772, 0.50211376, 0.4978772, 0.5021139, 0.53333336, 1, -0.45514515, 0.54114956, 0.45514518, 0.5411496, 0.56666666, 1, -0.43995547, 0.5535695, 0.43995553, 0.5535695, 0.6, 1, -0.44124812, 0.5525397, 0.44124818, 0.5525397, 0.6333333, 1, -0.4443419, 0.5500548, 0.44434196, 0.5500547, 0.6666667, 1, -0.4328624, 0.5591334, 0.4328624, 0.5591334, 0.7, 1, -0.42656046, 0.5639559, 0.4265605, 0.5639559, 0.73333335, 1, -0.42104185, 0.5680879, 0.42104185, 0.5680879, 0.75, 1, -0.41840744, 0.5700309, 0.41840744, 0.5700309)
+
+[sub_resource type="Animation" id="Animation_su31c"]
+resource_name = "out"
+length = 0.7083333
+tracks/0/type = "rotation_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:Bone")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0.77146775, 0.63626844, 0.033333335, 1, 0, 0, 0.77146775, 0.63626844, 0.06666667, 1, 0, 0, 0.76260114, 0.64686906, 0.1, 1, 0, 0, 0.73748434, 0.67536426, 0.13333334, 1, 0, 0, 0.6892943, 0.72448146, 0.16666667, 1, 0, 0, 0.611427, 0.79130083, 0.2, 1, 0, 0, 0.4835039, 0.87534225, 0.23333333, 1, 0, 0, 0.3128013, 0.9498186, 0.26666668, 1, 0, 0, 0.14057755, 0.9900697, 0.3, 1, 0, 0, 0.045256104, 0.99897546, 0.33333334, 1, 0, 0, 0.13153298, 0.99131185, 0.36666667, 1, 0, 0, 0.18149002, 0.9833929, 0.4, 1, 0, 0, 0.20094016, 0.9796035, 0.43333334, 1, 0, 0, 0.18980561, 0.9818218, 0.46666667, 1, 0, 0, 0.14841205, 0.9889257, 0.5, 1, 0, 0, 0.07767545, 0.9969787, 0.53333336, 1, 0, 0, 0.03258775, 0.9994689, 0.56666666, 1, 0, 0, 0.037973285, 0.9992788, 0.6, 1, 0, 0, 0.041363597, 0.9991442, 0.6666667, 1, 0, 0, 0.01040933, 0.9999458, 0.7, 1, 0, 0, 0.002081902, 0.99999785, 0.7083333, 1, 0, 0, 0, 1)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:Bone.001")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.41840744, 0.5700309, 0.41840744, 0.5700309, 0.033333335, 1, -0.41840744, 0.5700309, 0.41840744, 0.5700309, 0.06666667, 1, -0.42660624, 0.5639212, 0.42660624, 0.5639213, 0.1, 1, -0.44876197, 0.54645467, 0.448762, 0.5464547, 0.13333334, 1, -0.4872335, 0.51244855, 0.48723355, 0.5124486, 0.16666667, 1, -0.5400683, 0.45642757, 0.54006845, 0.45642757, 0.2, 1, -0.6073886, 0.3620484, 0.60738873, 0.3620484, 0.23333333, 1, -0.66718256, 0.23423794, 0.6671826, 0.23423797, 0.26666668, 1, -0.69927984, 0.10491737, 0.6992799, 0.10491735, 0.3, 1, -0.70630825, 0.03359513, 0.7063083, 0.033595085, 0.33333334, 1, -0.70030415, 0.09784691, 0.70030427, 0.09784689, 0.36666667, 1, -0.6940403, 0.13530727, 0.69404036, 0.13530724, 0.4, 1, -0.6910362, 0.14989626, 0.69103634, 0.14989625, 0.43333334, 1, -0.6927956, 0.14154251, 0.6927957, 0.14154251, 0.46666667, 1, -0.69841546, 0.11052523, 0.6984155, 0.110525206, 0.5, 1, -0.70475394, 0.057635423, 0.704754, 0.057635393, 0.53333336, 1, -0.7066945, 0.024143316, 0.70669454, 0.024143271, 0.56666666, 1, -0.7065472, 0.02812537, 0.70654726, 0.028125329, 0.6, 1, -0.7064427, 0.030637506, 0.70644283, 0.030637465, 0.6666667, 1, -0.7070649, 0.007695967, 0.7070649, 0.007695914, 0.7, 1, -0.7071051, 0.00153924, 0.70710516, 0.0015391863, 0.7083333, 1, 0.7071067, -2.1771502e-08, -0.7071068, 3.1959168e-08)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mpuhk"]
+_data = {
+&"in": SubResource("Animation_re8wp"),
+&"out": SubResource("Animation_su31c")
+}
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_srbig"]
 radius = 1.5341797
 
@@ -80,7 +123,7 @@ environment = SubResource("Environment_kddj0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.395071, 0, 0.031460762)
 
 [node name="Debug" type="MeshInstance3D" parent="WrapTarget" unique_id=1880417302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+transform = Transform3D(0.7339799, 0, 0.6791712, 0, 1, 0, -0.6791712, 0, 0.7339799, -1.5856504, 0.02, -15.722963)
 cast_shadow = 0
 mesh = SubResource("Mesh_debug_spawn")
 
@@ -91,7 +134,7 @@ target_scene = "uid://bwm8piqobidt8"
 target_spawn = &"WrapTarget"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WrapPortal" unique_id=1581015756]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45812988, 0)
+transform = Transform3D(0.6691957, 0, -0.7430862, 0, 1, 0, 0.7430862, 0, 0.6691957, -11.083613, 0.4581318, -19.865746)
 shape = SubResource("BoxShape3D_fi5hc")
 
 [node name="Debug" type="MeshInstance3D" parent="WrapPortal" unique_id=1880417301]
@@ -151,6 +194,7 @@ thread_name = "vitrine"
 transform = Transform3D(1.958374, 0, 1.379181, 0, 2.395281, 0, -1.379181, 0, 1.958374, -10.22467, 0.003421, -24.67528)
 script = ExtResource("int_node")
 thread_name = "directeur"
+animations = ExtResource("anim_perso")
 
 [node name="Model" parent="directeur" unique_id=1880417322 instance=ExtResource("directeur_blend")]
 
@@ -158,6 +202,7 @@ thread_name = "directeur"
 transform = Transform3D(0.851611, 0, 1.894659, 0, 2.077252, 0, -1.894659, 0, 0.851611, -17.52197, -0.06654, -20.12412)
 script = ExtResource("int_node")
 thread_name = "maryvone"
+animations = ExtResource("anim_perso")
 
 [node name="Model" parent="maryvone" unique_id=1880417324 instance=ExtResource("menage_blend")]
 
@@ -165,6 +210,7 @@ thread_name = "maryvone"
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -6.57991, -0.09886, -0.671314)
 script = ExtResource("int_node")
 thread_name = "policier"
+animations = ExtResource("anim_perso")
 
 [node name="Model" parent="policier" unique_id=1880417326 instance=ExtResource("policier_blend")]
 
@@ -172,6 +218,7 @@ thread_name = "policier"
 transform = Transform3D(0.966515, 0, -1.750957, 0, 2, 0, 1.750957, 0, 0.966515, -15.737284, -0.000101, -2.574816)
 script = ExtResource("int_node")
 thread_name = "touriste"
+animations = ExtResource("anim_perso")
 
 [node name="Model" parent="touriste" unique_id=1880417328 instance=ExtResource("touriste_blend")]
 
@@ -216,9 +263,8 @@ script = ExtResource("14_srbig")
 [node name="doors" parent="Door" unique_id=1382823809 instance=ExtResource("14_5r0we")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.9604645e-08, 0)
 
-[node name="Skeleton3D" parent="Door/doors/Armature" parent_id_path=PackedInt32Array(1382823809, 1998292591) index="0" unique_id=1927895868]
-bones/0/rotation = Quaternion(0, 0, 0, 1)
-bones/1/rotation = Quaternion(-0.7071067, 2.17715e-08, 0.7071068, -3.1959168e-08)
+[node name="AnimationPlayer" parent="Door/doors" index="1" unique_id=1327582174]
+libraries/ = SubResource("AnimationLibrary_mpuhk")
 
 [node name="Area3D" type="Area3D" parent="Door" unique_id=1482180894]
 
@@ -226,4 +272,6 @@ bones/1/rotation = Quaternion(-0.7071067, 2.17715e-08, 0.7071068, -3.1959168e-08
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0015945435, 0.49016476, 0.37794304)
 shape = SubResource("CylinderShape3D_srbig")
 
+[editable path="maryvone/Model"]
+[editable path="touriste/Model"]
 [editable path="Door/doors"]
