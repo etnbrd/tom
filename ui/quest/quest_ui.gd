@@ -45,6 +45,8 @@ func _apply(state: String, animate: bool) -> void:
 func _pop() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
+	# Anchored bottom-left: grow out of that corner.
+	pivot_offset = Vector2(0, size.y)
 	scale = POP_START_SCALE
 	_tween = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(self, ^"scale", Vector2.ONE, POP_DURATION)

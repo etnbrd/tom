@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cjfm6qwp0bqem" path="res://ui/dialogue/dialoguebox_03.png" id="8_w3ysr"]
 [ext_resource type="FontFile" uid="uid://brdg0rkpgu0ew" path="res://fonts/Jersey10-Regular.ttf" id="9_1mldi"]
 [ext_resource type="Script" uid="uid://dls1oclghs6y0" path="res://ui/quest/quest_ui.gd" id="quest_ui"]
+[ext_resource type="Script" path="res://ui/inventory/inventory_ui.gd" id="inventory_ui"]
 
 [sub_resource type="Environment" id="Environment_50okk"]
 
@@ -161,18 +162,22 @@ theme_override_font_sizes/font_size = 22
 text = "rzer"
 
 [node name="QuestUI" type="MarginContainer" parent="." unique_id=1880417341]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -62.0
 offset_right = 362.0
-offset_bottom = 62.0
+grow_vertical = 0
 mouse_filter = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
 script = ExtResource("quest_ui")
 
 [node name="Panel" type="PanelContainer" parent="QuestUI" unique_id=1880417342]
 self_modulate = Color(1, 1, 1, 0.50980395)
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 0
+size_flags_vertical = 8
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_quest")
 
@@ -182,3 +187,31 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("9_1mldi")
 theme_override_font_sizes/font_size = 20
 autowrap_mode = 3
+
+[node name="InventoryUI" type="MarginContainer" parent="." unique_id=1880417351]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -134.0
+offset_top = -134.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("inventory_ui")
+
+[node name="Panel" type="PanelContainer" parent="InventoryUI" unique_id=1880417352]
+self_modulate = Color(1, 1, 1, 0.50980395)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_quest")
+
+[node name="Items" type="HBoxContainer" parent="InventoryUI/Panel" unique_id=1880417353]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8

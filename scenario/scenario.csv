@@ -10,17 +10,17 @@ Peut-être que vous pourriez commencer par aller voir si il y a des indices ?",,
 step,Où est-ce qu'on pourrait trouver du scotch et de la poudre ?,,"Clairement, cette vitrine à été malemené pendant le cambriolage. La plaque informative est légerment tordue.
 Et on vois clairement des empreintes de doigts sur la vitrine ! On devroit pouvoir les relever pour identifier le suspect !
 Du scotch et de la poudre, où pourrait-on trouver ça ?",,update,"Olala, la clé des spectres à été volée.",,,,,
-step,On devrait retourner à la vitrine avec la poussière.,[poussiere],update,,"Vous voulez de la poussière ?!? Oui, je dois en avoir dans cette poubelle, tenez.",,,,,,
-step,On devrait retourner voir le directeur avec les empreintes,[scotch],"BANGO ! On a les empreintes.
-Le directeur devrait avoir les empruntes de tous les gens qui étaient dans le batiment. On devrait pouvoir les identifier.",update,,"Si quelqu'un l'a volée, c'est peut être un fantôme. En tout cas, c'est sûr que c'est pas moi.",,,,,
-step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez courte finalement.",[resulat],,Vous avez les empreintes du coupable ? Qui est-ce que ça peut bien être ?,update,,,,,,
-step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez courte finalement.",,,,"Votre suspicion porte sur ma négligence ? Je néttoie ce musée de fond en comble tous les jours. Vous pensez vraiment que j'aurais laissé des traces de doigt sur une vitrine si j'étais coupable. Allez, cessez vos enfantillage, je dois filer, j'ai encore tout un squelette de Triceratops à dépoussièrer.",update,,,,,
-step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez courte finalement.",,,,,"C'est pas moi !
+step,Qui peut bien avoir du scotch ?,poussiere,,update,"Vous voulez de la poussière ?!? Oui, je dois en avoir dans cette poubelle, tenez.",,,,,,
+step,On devrait retourner à la vitrine avec la poussière.,scotch,update,"Vous voulez du scotch? Oui, pas de souci.",,"Si quelqu'un l'a volée, c'est peut être un fantôme. En tout cas, c'est sûr que c'est pas moi.",invisible,,,,
+step,On devrait retourner voir le directeur avec les empreintes,empreinte,"BANGO ! On a les empreintes.
+Le directeur devrait avoir les empruntes de tous les gens qui étaient dans le batiment. On devrait pouvoir les identifier.",update,,,,,,,
+step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez courte finalement.",empreinte,,Vous avez les empreintes du coupable ? Qui est-ce que ça peut bien être ?,update,,,,,,
+step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez courte finalement.",empreinte,,,"Votre suspicion porte sur ma négligence ? Je néttoie ce musée de fond en comble tous les jours. Vous pensez vraiment que j'aurais laissé des traces de doigt sur une vitrine si j'étais coupable. Allez, cessez vos enfantillage, je dois filer, j'ai encore tout un squelette de Triceratops à dépoussièrer.",update,"On a encerclé le bâtiment, tout est sous contrôle.",,,,
+step,Un analyseur d'empreinte ?,empreinte,,,,"C'est pas moi !
 Je vous jure c'est pas moi, c'est un fantôme.
 Je l'ai vu.
-C'est un fantôme.",Update,,,,
-step,Un analyseur d'empreinte ?,,,,,,C'est moi la sécurité ici. Vous devrier utiliser l'analyseur de la salle du dino pour analyser vos empreintes.,,update,,
-step,Le dino !?,,,,,,,update,Les empreintes montrent des pattes de dinosaure,,
+C'est un fantôme.",Update,,update,,
+step,Le dino !?,resultat,,,,,C'est moi la sécurité ici. Vous devrier utiliser l'analyseur de la salle du dino pour analyser vos empreintes.,update,Les empreintes montrent des pattes de dinosaure,,
 step,"Ça n'a aucun sens, on devrait retourner voir le directeur.",,,update,,ALORS ! Je vois disais bien que c'était pas moi ! C'est un fantôme ! J'en suis sûr.,,Il y a un fantôme dans le dinosaure !,,,
 step,On devrait aller voir la salle des archives,,,"Un fantôme vous dites ? C'est vrai qu'il se passe des choses louche dans ce musée. Vous devriez aller voir dans la salle des archives, c'est là qu'on a le plus d'activité louche. Je vous aurais bien accompagné, c'est pas du tout que j'ai la frousse, mais je dois trier mes trombones par taille.",,,,,,update,
 step,Où est-ce qu'on a vu des symboles comme ça déjà ?,,,La clé des spectre ? Elle est liée à une des portes dans la salle de l'egypte antique. Mais personne n'a jamais réussi à la faire marcher.,,,,,,"Le grimoire s'est ouvert ! Ça parle de la clé des spectres. Et il y a un étrange symbole inscrit dedans, comme un code.",update
