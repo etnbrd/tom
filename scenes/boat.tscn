@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bwm8piqobidt8"]
+
+[ext_resource type="Script" path="res://global/level/level.gd" id="lvl_level"]
+[ext_resource type="Script" path="res://global/level/portal.gd" id="lvl_portal"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_t7twq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t7twq"]
+size = Vector3(1, 0.9147949, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_debug_portal"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 0.6, 1, 0.35)
+
+[sub_resource type="BoxMesh" id="Mesh_debug_portal"]
+material = SubResource("Mat_debug_portal")
+size = Vector3(1, 0.9147949, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_debug_spawn"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 1, 0.3, 0.6)
+
+[sub_resource type="CylinderMesh" id="Mesh_debug_spawn"]
+material = SubResource("Mat_debug_spawn")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.04
+
+[node name="Boat" type="Node3D" unique_id=332685201 node_paths=PackedStringArray("default_spawn")]
+script = ExtResource("lvl_level")
+default_spawn = NodePath("WrapTarget")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1219193752]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=573933906]
+shape = SubResource("WorldBoundaryShape3D_t7twq")
+
+[node name="WrapPortal" type="Area3D" parent="." unique_id=1622477037]
+script = ExtResource("lvl_portal")
+target_scene = "res://scenes/museum.tscn"
+target_spawn = &"WrapTarget"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WrapPortal" unique_id=942646300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45812988, 0)
+shape = SubResource("BoxShape3D_t7twq")
+
+[node name="WrapTarget" type="Marker3D" parent="." unique_id=652020582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3380246, 0, 2.8245683)
+
+[node name="Debug" type="MeshInstance3D" parent="WrapPortal" unique_id=1880417303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45812988, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_debug_portal")
+
+[node name="Debug" type="MeshInstance3D" parent="WrapTarget" unique_id=1880417304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_debug_spawn")

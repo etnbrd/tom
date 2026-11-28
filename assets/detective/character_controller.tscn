@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://drg0exwp1j52n" path="res://global/interaction/interaction_sensor.gd" id="10_sensor"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ojiv3"]
+height = 1.8
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fwvql"]
 emission_shape = 1
@@ -45,7 +46,7 @@ shape = SubResource("CapsuleShape3D_ojiv3")
 [node name="chara_anim" parent="." unique_id=509297917 instance=ExtResource("2_rn0sw")]
 transform = Transform3D(1.905, 0, 0, 0, 1.905, 0, 0, 0, 1.905, 0, 0, 0)
 
-[node name="Skeleton3D" parent="chara_anim/Armature" parent_id_path=PackedInt32Array(509297917, 1679516417) index="0" unique_id=836465796]
+[node name="Skeleton3D" parent="chara_anim/Armature" parent_id_path=PackedInt32Array(509297917, 938423572) index="0" unique_id=1254271439]
 bones/1/position = Vector3(-0.011637926, 0.3045537, 0.1104618)
 bones/1/rotation = Quaternion(0.18330269, -0.038799662, 0.004356271, 0.9822809)
 bones/2/rotation = Quaternion(0.092787325, -0.0011639894, -0.018128542, 0.9955203)
@@ -68,7 +69,7 @@ bones/22/rotation = Quaternion(-0.6749228, 0.02430297, -0.11186793, 0.72895414)
 bones/23/rotation = Quaternion(0.8359656, -0.027179819, 0.012360072, 0.54796904)
 bones/24/rotation = Quaternion(0.16349016, 0.00998189, 0.060131077, 0.9846602)
 
-[node name="AnimationPlayer" parent="chara_anim" index="1" unique_id=2082608079]
+[node name="AnimationPlayer" parent="chara_anim" index="1" unique_id=285411537]
 root_motion_track = NodePath("Armature/Skeleton3D:root")
 script = ExtResource("3_4w5ni")
 

@@ -1,9 +1,9 @@
 class_name InteractableNode
 extends Node3D
 
-## One examinable prop, wrapping whatever is modelled under it. Normally not
-## placed by hand: interactable_import.gd creates one around every Blender object
-## carrying a `thread` custom property. It
+## One examinable prop, wrapping whatever is modelled under it. Placed in a level
+## scene with its model as a child (e.g. an instance of the prop's .blend), with
+## `thread_name` set; the node's origin is where the camera focuses. It
 ##   - follows the matching column of the scenario CSV (dialogue, visibility,
 ##     story progression, speaker name) — see global/scenario/scenario.gd
 ##   - registers itself for the player's InteractionSensor through a group, so

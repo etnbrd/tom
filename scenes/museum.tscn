@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://kv3rvt3fufdl"]
+
+[ext_resource type="Shader" uid="uid://css5o1sd0vcfu" path="res://scenes/vfx/cinema_grain.gdshader" id="5_grain"]
+[ext_resource type="AudioStream" uid="uid://dmwst7jheqjx4" path="res://sound/Whispers in the Fog(1).mp3" id="12_osidk"]
+[ext_resource type="PackedScene" uid="uid://xh0ge87xu36b" path="res://assets/museum/museum.blend" id="13_rlvb3"]
+[ext_resource type="PackedScene" uid="uid://58yfup11eoca" path="res://assets/analyseur.blend" id="analyseur_blend"]
+[ext_resource type="PackedScene" uid="uid://dkxntvtd1gxhd" path="res://assets/dino.blend" id="dino_blend"]
+[ext_resource type="PackedScene" uid="uid://crvt32vma0so4" path="res://assets/persos/directeur.blend" id="directeur_blend"]
+[ext_resource type="Script" uid="uid://ctl621a8xicek" path="res://global/interaction/interactable_node.gd" id="int_node"]
+[ext_resource type="Script" uid="uid://un373cot3ltd" path="res://global/level/level.gd" id="lvl_level"]
+[ext_resource type="Script" uid="uid://dy3yu73xu6ss" path="res://global/level/portal.gd" id="lvl_portal"]
+[ext_resource type="PackedScene" uid="uid://db5w4jx4guhp" path="res://assets/persos/menage.blend" id="menage_blend"]
+[ext_resource type="PackedScene" uid="uid://djr7b30tykmij" path="res://assets/persos/policier.blend" id="policier_blend"]
+[ext_resource type="PackedScene" uid="uid://5uyqs1u4ru0f" path="res://assets/persos/touriste.blend" id="touriste_blend"]
+[ext_resource type="PackedScene" uid="uid://dfrp4t6xggurr" path="res://assets/vitrine/vitrine.blend" id="vitrine_blend"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hddm4"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_qchbg"]
+sky_material = SubResource("ProceduralSkyMaterial_hddm4")
+
+[sub_resource type="Environment" id="Environment_kddj0"]
+background_mode = 2
+sky = SubResource("Sky_qchbg")
+tonemap_mode = 4
+ssao_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_debug_spawn"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 1, 0.3, 0.6)
+
+[sub_resource type="CylinderMesh" id="Mesh_debug_spawn"]
+material = SubResource("Mat_debug_spawn")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.04
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fi5hc"]
+size = Vector3(1, 0.9147949, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_debug_portal"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 0.6, 1, 0.35)
+
+[sub_resource type="BoxMesh" id="Mesh_debug_portal"]
+material = SubResource("Mat_debug_portal")
+size = Vector3(1, 0.9147949, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grain"]
+shader = ExtResource("5_grain")
+shader_parameter/grain_strength = 0.06
+shader_parameter/grain_size = 1.0
+shader_parameter/grain_fps = 24.0
+shader_parameter/vignette_amount = 0.35
+shader_parameter/vignette_start = 0.45
+shader_parameter/vignette_end = 1.0
+shader_parameter/vignette_roundness = 1.0
+
+[node name="Node3D" type="Node3D" unique_id=463412988 node_paths=PackedStringArray("default_spawn")]
+script = ExtResource("lvl_level")
+default_spawn = NodePath("Start")
+
+[node name="Start" type="Marker3D" parent="." unique_id=1764205583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4180048, 0.838871, -1.5371318)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=231488881]
+environment = SubResource("Environment_kddj0")
+
+[node name="WrapTarget" type="Marker3D" parent="." unique_id=766540068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.395071, 0, 0.031460762)
+
+[node name="Debug" type="MeshInstance3D" parent="WrapTarget" unique_id=1880417302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_debug_spawn")
+
+[node name="WrapPortal" type="Area3D" parent="." unique_id=1508734258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69578743, 0, 3.2705216)
+script = ExtResource("lvl_portal")
+target_scene = "res://scenes/boat.tscn"
+target_spawn = &"WrapTarget"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WrapPortal" unique_id=1581015756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45812988, 0)
+shape = SubResource("BoxShape3D_fi5hc")
+
+[node name="Debug" type="MeshInstance3D" parent="WrapPortal" unique_id=1880417301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45812988, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_debug_portal")
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="." unique_id=114696559]
+transform = Transform3D(1, 0, 0, 0, 0.8980371, 0.4399198, 0, -0.4399198, 0.8980371, 0.4982319, 2.3155823, 3.7523608)
+shadow_enabled = true
+area_range = 7.686
+area_attenuation = -0.667
+area_size = Vector2(2.3067157, 2.782374)
+
+[node name="AreaLight3D3" type="AreaLight3D" parent="." unique_id=752130569]
+transform = Transform3D(1, 0, 0, 0, 0.11158995, 0.9937543, 0, -0.9937543, 0.11158995, 0.4982319, 6.6284966, -10.22792)
+shadow_enabled = true
+area_range = 7.686
+area_attenuation = -0.667
+area_size = Vector2(2.3067157, 2.782374)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1163230960]
+transform = Transform3D(-0.6536835, 0.29386944, 0.6973798, 0.072451636, 0.9415931, -0.32886663, -0.7532919, -0.16444837, -0.6367951, 0.31471965, 1.5783956, 0.8819852)
+
+[node name="Control" type="Control" parent="." unique_id=1199994148]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Grain" type="ColorRect" parent="Control" unique_id=1525215592]
+visible = false
+material = SubResource("ShaderMaterial_grain")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=570716308]
+stream = ExtResource("12_osidk")
+volume_db = -12.0
+
+[node name="museum" type="Node3D" parent="." unique_id=1185838092 instance=ExtResource("13_rlvb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.473288, -4.7683716e-07, 15.478895)
+
+[node name="vitrine" type="Node3D" parent="." unique_id=1880417311]
+transform = Transform3D(-0.999994, 0, -0.00356, 0, 1, 0, 0.00356, 0, -0.999994, 0.174591, -0.06654, 0.302521)
+script = ExtResource("int_node")
+thread_name = "vitrine"
+
+[node name="Model" parent="vitrine" unique_id=1880417312 instance=ExtResource("vitrine_blend")]
+
+[node name="directeur" type="Node3D" parent="." unique_id=1880417321]
+transform = Transform3D(1.958374, 0, 1.379181, 0, 2.395281, 0, -1.379181, 0, 1.958374, -10.22467, 0.003421, -24.67528)
+script = ExtResource("int_node")
+thread_name = "directeur"
+
+[node name="Model" parent="directeur" unique_id=1880417322 instance=ExtResource("directeur_blend")]
+
+[node name="maryvone" type="Node3D" parent="." unique_id=1880417323]
+transform = Transform3D(0.851611, 0, 1.894659, 0, 2.077252, 0, -1.894659, 0, 0.851611, -17.52197, -0.06654, -20.12412)
+script = ExtResource("int_node")
+thread_name = "maryvone"
+
+[node name="Model" parent="maryvone" unique_id=1880417324 instance=ExtResource("menage_blend")]
+
+[node name="policier" type="Node3D" parent="." unique_id=1880417325]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -6.57991, -0.09886, -0.671314)
+script = ExtResource("int_node")
+thread_name = "policier"
+
+[node name="Model" parent="policier" unique_id=1880417326 instance=ExtResource("policier_blend")]
+
+[node name="touriste" type="Node3D" parent="." unique_id=1880417327]
+transform = Transform3D(0.966515, 0, -1.750957, 0, 2, 0, 1.750957, 0, 0.966515, -15.737284, -0.000101, -2.574816)
+script = ExtResource("int_node")
+thread_name = "touriste"
+
+[node name="Model" parent="touriste" unique_id=1880417328 instance=ExtResource("touriste_blend")]
+
+[node name="analyseur" type="Node3D" parent="." unique_id=1880417331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.270054, 0.362483, -15.020876)
+script = ExtResource("int_node")
+thread_name = "analyseur"
+
+[node name="Model" parent="analyseur" unique_id=1880417332 instance=ExtResource("analyseur_blend")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052036, -0.362483, -0.24085)
+
+[node name="dino" type="Node3D" parent="." unique_id=1880417333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.270391, 1.602045, -10.38769)
+script = ExtResource("int_node")
+thread_name = "Dino"
+
+[node name="Model" parent="dino" unique_id=1880417334 instance=ExtResource("dino_blend")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.299657, -1.602046, -0.187134)

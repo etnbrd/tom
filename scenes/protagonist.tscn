@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://bgmyhkmeoybq"]
+
+[ext_resource type="PackedScene" uid="uid://c5d253ylyeysu" path="res://assets/detective/character_controller.tscn" id="1_qnjap"]
+[ext_resource type="Script" uid="uid://6xtbes3ndhf4" path="res://scenes/camera_3d.gd" id="2_dayud"]
+[ext_resource type="Script" uid="uid://4m0gqir4lmll" path="res://global/interaction/outline_overlay.gd" id="3_ux5k2"]
+[ext_resource type="Shader" uid="uid://ddq6grs1llpyn" path="res://scenes/vfx/interactable_outline.gdshader" id="4_h3lcj"]
+[ext_resource type="Script" uid="uid://dcgo58asoamc5" path="res://ui/dialogue/dialogue_ui.gd" id="5_0s318"]
+[ext_resource type="Texture2D" uid="uid://b3utk8fmvq08v" path="res://ui/dialogue/dialoguebox.png" id="6_o8duy"]
+[ext_resource type="Texture2D" uid="uid://miue3i8b27cf" path="res://ui/dialogue/dialoguebox_02.png" id="7_3w4w2"]
+[ext_resource type="Texture2D" uid="uid://cjfm6qwp0bqem" path="res://ui/dialogue/dialoguebox_03.png" id="8_w3ysr"]
+[ext_resource type="FontFile" uid="uid://brdg0rkpgu0ew" path="res://fonts/Jersey10-Regular.ttf" id="9_1mldi"]
+
+[sub_resource type="Environment" id="Environment_50okk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_356uf"]
+shader = ExtResource("4_h3lcj")
+shader_parameter/outline_color = Color(1, 0.897, 0.23, 1)
+shader_parameter/thickness = 2.0
+shader_parameter/fade = 0.0
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_kgcfl"]
+frames = 3
+speed_scale = 2.0
+frame_0/texture = ExtResource("6_o8duy")
+frame_1/texture = ExtResource("7_3w4w2")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("8_w3ysr")
+frame_2/duration = 1.0
+
+[node name="Protagonist" type="Node3D" unique_id=1932501119]
+
+[node name="interest" type="Node3D" parent="." unique_id=1403729561]
+
+[node name="CharacterBody3D" parent="." unique_id=1022291502 node_paths=PackedStringArray("interest") instance=ExtResource("1_qnjap")]
+interest = NodePath("../interest")
+
+[node name="cameraRig" type="Node3D" parent="." unique_id=1931065622 node_paths=PackedStringArray("interest")]
+script = ExtResource("2_dayud")
+interest = NodePath("../interest")
+run_lead_distance = 5.0
+run_lead_gain = 3.0
+run_lead_return = 1.0
+
+[node name="Camera3D" type="Camera3D" parent="cameraRig" unique_id=209743938]
+transform = Transform3D(0.7814976, 0.4596281, -0.42190468, 0, 0.6762287, 0.7366918, 0.62390834, -0.5757228, 0.52847105, -5.6572328, 10.425048, 6.9488673)
+fov = 25.0
+
+[node name="VFX" type="Control" parent="." unique_id=1915251603]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Outline" type="Control" parent="VFX" unique_id=1689044607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_ux5k2")
+
+[node name="MaskViewport" type="SubViewport" parent="VFX/Outline" unique_id=197657739]
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 0
+
+[node name="MaskCamera" type="Camera3D" parent="VFX/Outline/MaskViewport" unique_id=2012911583]
+cull_mask = 2
+environment = SubResource("Environment_50okk")
+
+[node name="OccluderViewport" type="SubViewport" parent="VFX/Outline" unique_id=10470323]
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 0
+
+[node name="OccluderCamera" type="Camera3D" parent="VFX/Outline/OccluderViewport" unique_id=1629701881]
+cull_mask = 4
+environment = SubResource("Environment_50okk")
+
+[node name="OutlineRect" type="ColorRect" parent="VFX/Outline" unique_id=114169778]
+visible = false
+material = SubResource("ShaderMaterial_356uf")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UI" type="Control" parent="." unique_id=715887850 groups=["dialogue_ui"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_0s318")
+
+[node name="DialogueRect" type="NinePatchRect" parent="UI" unique_id=1241858815]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -22.0
+offset_right = 28.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_kgcfl")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/DialogueRect" unique_id=398839116]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="UI/DialogueRect/MarginContainer" unique_id=277755362]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_1mldi")
+theme_override_font_sizes/font_size = 22
+text = "rzer"
