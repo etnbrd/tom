@@ -136,18 +136,28 @@ func interaction_point() -> Vector3:
 func speaker() -> String:
 	return Scenario.get_thread_label(thread_name)
 
-func interact() -> void:
+## One press of the action key on this prop. Successive presses:
+##   1. talk: advance the story if due, and show this thread's line
+##   2. while the line is still typing: reveal it in full
+##   3. once it is fully shown: close it, back to not interacting
+## Returns whether a line is still on screen after the press, so the caller can
+## leave its interacting state when it is not.
+func interact() -> bool:
 	# Looked up lazily rather than @onready so a UI that appears after the props
 	# (a scene transition, a deferred HUD) still resolves.
 	var ui := get_tree().get_first_node_in_group(UI_GROUP)
-	# Pressing action while the line is still typing only reveals it in full:
-	# no story update, no restart of the same line.
-	if ui != null and ui.has_method(&"is_typing") and ui.is_typing():
-		ui.skip_typing()
-		return
+	if ui != null:
+		# Neither of these updates the story nor restarts the line.
+		if ui.is_typing():
+			ui.skip_typing()
+			return true
+		if ui.is_open():
+			ui.hide_interaction()
+			return false
 	# Advance the story first: if this thread's cell says "update", every thread
 	# re-reads its state, us included, so we say the line of the NEW step.
 	Scenario.update_state(thread_name)
-	if ui != null and ui.has_method(&"display_interaction"):
+	if ui != null:
 		ui.display_interaction(speaker(), dialogue, icon)
 	interacted.emit(self)
+	return ui != null

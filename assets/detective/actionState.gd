@@ -14,8 +14,12 @@ func enter(previous_state_path: String, _data := {}) -> void:
 	# is exactly what "there is nothing here" should look like.
 	var target := fighter.interaction_target()
 	if target != null:
+		# The press may also close a line left open (e.g. she walked a bit, which
+		# went back to Idle): nothing to react to then.
+		if not target.interact():
+			finished.emit("Idle")
+			return
 		fighter.play_animation("action_Reacting")
-		target.interact()
 	else:
 		if(previous_state_path=="Run"):
 			finished.emit("Jump")
@@ -40,12 +44,13 @@ func check_transition() -> bool:
 		return false
 
 	# She stays here while reacting (action_Reacting loops), so presses must be
-	# handled here too: interact() skips the typing, or talks again once the line
-	# is fully shown — the same as pressing from Idle.
+	# handled here too: interact() skips the typing, or closes the line once it is
+	# fully shown — and then she is done reacting.
 	if input.just_pressed("action"):
 		var target := fighter.interaction_target()
-		if target != null:
-			target.interact()
+		if target != null and not target.interact():
+			finished.emit("Idle")
+			return true
 
 	if input.move.length() > 0.1:
 		finished.emit("Walk")
