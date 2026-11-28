@@ -11,11 +11,11 @@
 [ext_resource type="PackedScene" uid="uid://crvt32vma0so4" path="res://assets/persos/directeur.blend" id="directeur_blend"]
 [ext_resource type="Script" uid="uid://ctl621a8xicek" path="res://global/interaction/interactable_node.gd" id="int_node"]
 [ext_resource type="Script" uid="uid://un373cot3ltd" path="res://global/level/level.gd" id="lvl_level"]
-[ext_resource type="Script" uid="uid://dy3yu73xu6ss" path="res://global/level/portal.gd" id="lvl_portal"]
 [ext_resource type="PackedScene" uid="uid://db5w4jx4guhp" path="res://assets/persos/menage.blend" id="menage_blend"]
 [ext_resource type="PackedScene" uid="uid://djr7b30tykmij" path="res://assets/persos/policier.blend" id="policier_blend"]
 [ext_resource type="PackedScene" uid="uid://5uyqs1u4ru0f" path="res://assets/persos/touriste.blend" id="touriste_blend"]
 [ext_resource type="PackedScene" uid="uid://dfrp4t6xggurr" path="res://assets/vitrine/vitrine.blend" id="vitrine_blend"]
+[ext_resource type="PackedScene" uid="uid://cv11k604j0k6p" path="res://global/level/wrap.tscn" id="wrap_scene"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hddm4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -30,29 +30,6 @@ sky = SubResource("Sky_wsoam")
 tonemap_mode = 4
 ssr_enabled = true
 ssao_enabled = true
-
-[sub_resource type="StandardMaterial3D" id="Mat_debug_spawn"]
-transparency = 1
-shading_mode = 0
-albedo_color = Color(0.2, 1, 0.3, 0.6)
-
-[sub_resource type="CylinderMesh" id="Mesh_debug_spawn"]
-material = SubResource("Mat_debug_spawn")
-top_radius = 0.4
-bottom_radius = 0.4
-height = 0.04
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_fi5hc"]
-size = Vector3(1, 0.9147949, 1.7592773)
-
-[sub_resource type="StandardMaterial3D" id="Mat_debug_portal"]
-transparency = 1
-shading_mode = 0
-albedo_color = Color(0.2, 0.6, 1, 0.35)
-
-[sub_resource type="BoxMesh" id="Mesh_debug_portal"]
-material = SubResource("Mat_debug_portal")
-size = Vector3(1, 0.9147949, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_grain"]
 shader = ExtResource("5_grain")
@@ -119,29 +96,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4180048, 0.838871, -1.5371
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=231488881]
 environment = SubResource("Environment_kddj0")
 
-[node name="WrapTarget" type="Marker3D" parent="." unique_id=766540068]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.395071, 0, 0.031460762)
-
-[node name="Debug" type="MeshInstance3D" parent="WrapTarget" unique_id=1880417302]
-transform = Transform3D(0.7339799, 0, 0.6791712, 0, 1, 0, -0.6791712, 0, 0.7339799, -1.5856504, 0.02, -15.722963)
-cast_shadow = 0
-mesh = SubResource("Mesh_debug_spawn")
-
-[node name="WrapPortal" type="Area3D" parent="." unique_id=1508734258]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69578743, 0, 3.2705216)
-script = ExtResource("lvl_portal")
-target_scene = "uid://bwm8piqobidt8"
-target_spawn = &"WrapTarget"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WrapPortal" unique_id=1581015756]
-transform = Transform3D(0.6691957, 0, -0.7430862, 0, 1, 0, 0.7430862, 0, 0.6691957, -11.083613, 0.4581318, -19.865746)
-shape = SubResource("BoxShape3D_fi5hc")
-
-[node name="Debug" type="MeshInstance3D" parent="WrapPortal" unique_id=1880417301]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45812988, 0)
-cast_shadow = 0
-mesh = SubResource("Mesh_debug_portal")
-
 [node name="AreaLight3D2" type="AreaLight3D" parent="." unique_id=114696559]
 transform = Transform3D(1, 0, 0, 0, 0.8980371, 0.4399198, 0, -0.4399198, 0.8980371, 0.4982319, 2.3155823, 3.7523608)
 shadow_enabled = true
@@ -180,7 +134,6 @@ stream = ExtResource("12_osidk")
 volume_db = -12.0
 
 [node name="museum" parent="." unique_id=1185838092 instance=ExtResource("13_rlvb3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.473288, -4.7683716e-07, 15.478895)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4707985, -4.7683716e-07, 15.480972)
 
 [node name="vitrine" type="Node3D" parent="." unique_id=1880417311]
@@ -263,7 +216,7 @@ script = ExtResource("14_srbig")
 [node name="doors" parent="Door" unique_id=1382823809 instance=ExtResource("14_5r0we")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.9604645e-08, 0)
 
-[node name="AnimationPlayer" parent="Door/doors" index="1" unique_id=1327582174]
+[node name="AnimationPlayer" parent="Door/doors" index="1" unique_id=1135197904]
 libraries/ = SubResource("AnimationLibrary_mpuhk")
 
 [node name="Area3D" type="Area3D" parent="Door" unique_id=1482180894]
@@ -271,6 +224,10 @@ libraries/ = SubResource("AnimationLibrary_mpuhk")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door/Area3D" unique_id=1179110660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0015945435, 0.49016476, 0.37794304)
 shape = SubResource("CylinderShape3D_srbig")
+
+[node name="WrapToLibrary" parent="." unique_id=1302522583 instance=ExtResource("wrap_scene")]
+transform = Transform3D(0.70481604, 0, 0.70939016, 0, 1, 0, -0.70939016, 0, 0.70481604, -11.490414, -0.09357416, -16.49709)
+target = &"WrapToMuseum"
 
 [editable path="maryvone/Model"]
 [editable path="touriste/Model"]

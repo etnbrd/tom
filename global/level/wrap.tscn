@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cv11k604j0k6p"]
+
+[ext_resource type="Script" uid="uid://bw4x5m5ndkjh7" path="res://global/level/wrap.gd" id="1_wrap"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_auowr"]
+size = Vector3(1.5, 2, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_debug_trigger"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 0.6, 1, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mm35t"]
+material = SubResource("Mat_debug_trigger")
+size = Vector3(1.5, 2, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_debug_arrival"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 1, 0.3, 0.6)
+
+[sub_resource type="CylinderMesh" id="Mesh_debug_arrival"]
+material = SubResource("Mat_debug_arrival")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.04
+
+[node name="Wrap" type="Node3D" unique_id=1677223274]
+script = ExtResource("1_wrap")
+
+[node name="Trigger" type="Area3D" parent="." unique_id=1615518269]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger" unique_id=827819693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_auowr")
+
+[node name="Debug" type="MeshInstance3D" parent="Trigger" unique_id=1905453896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("BoxMesh_mm35t")
+
+[node name="Arrival" type="Marker3D" parent="." unique_id=1732201254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.25)
+
+[node name="Debug" type="MeshInstance3D" parent="Arrival" unique_id=231255214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02245152, 0.02, -0.53827155)
+visible = false
+cast_shadow = 0
+mesh = SubResource("Mesh_debug_arrival")
