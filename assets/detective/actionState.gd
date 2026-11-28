@@ -9,7 +9,6 @@ const EXIT_LEAD := 0.25
 
 func enter(previous_state_path: String, _data := {}) -> void:
 	print("%s to Action" % previous_state_path)
-	
 	# With nothing in reach the same clip still reads fine — it is a shrug, which
 	# is exactly what "there is nothing here" should look like.
 	var target := fighter.interaction_target()
