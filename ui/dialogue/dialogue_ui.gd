@@ -25,15 +25,15 @@ const MIN_SIZE := Vector2(80.0, 48.0)
 @export_group("Typing")
 ## Random delay before each next character, in seconds: one value is drawn
 ## uniformly between these for every keystroke.
-@export var char_delay_min := 0.02
-@export var char_delay_max := 0.07
+@export var char_delay_min := 0.01
+@export var char_delay_max := 0.03
 ## Extra pause after a comma-like character, as when a person breathes.
-@export var pause_comma := 0.15
+@export var pause_comma := 0.05
 ## Extra pause after the end of a sentence, and after a line break.
-@export var pause_sentence := 0.35
+@export var pause_sentence := 0.07
 ## Chance, per character, of a short hesitation, and how long it lasts at most.
 @export_range(0.0, 1.0) var hesitation_chance := 0.04
-@export var hesitation_max := 0.25
+@export var hesitation_max := 0.07
 
 @export_group("Sound")
 ## Murmur played while the text types. Started at a random point so two lines
