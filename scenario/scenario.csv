@@ -1,35 +1,51 @@
-id,vitrine,directeur,maryvone,touriste,Dino,policier,analyseur
-name,La vitrine de la clé des spectres,directeur du musée,Maryvonne,Marc,Dino,Policiers dans la rue,Analyseur moléculaire
-desc,,An antique dollmaker with twitchy fingers,Techinicienne de surface du musée,Un touriste coréen avec un bob et des grosses lunettes. Il à l'air de connaître pleins de trucs sur le musée.,Un très vieux squelette de dinosaure,,"Une machine compliqué, ça clignote ..."
-step,update,update,"Bonjour, vous devriez aller parler au directeur",*clic* *clic* Je prend des photos.,C'est un très beau dinosaure !,"On a encerclé le bâtiment, tout est sous contrôle.","Une machine compliqué, ça clignote ..."
-step,Hum ... on dirait qu'il manque quelque chose. Cette vitrine est bien vide.,update,,,,,
-step,update,"Vous tombez à pic... La clé des spectres à été volée !
+id,quest,inventaire,vitrine,directeur,maryvone,touriste,policier,Dino,analyseur,grimoire,portail
+name,Quêtes,Inventaire,La vitrine de la clé des spectres,directeur du musée,Maryvonne,Marc,Policiers dans la rue,Dino,Analyseur moléculaire,Grimoire,Portail magique
+desc,La quête en cours,Ton inventaire,,An antique dollmaker with twitchy fingers,Techinicienne de surface du musée,Un touriste coréen avec un bob et des grosses lunettes. Il à l'air de connaître pleins de trucs sur le musée.,,Un très vieux squelette de dinosaure,"Une machine compliqué, ça clignote ...",Un étrange grimoire dans la salle des archives,Un étrange portail qui semble avoir au moins mille ans
+step,Étrange vitrine ...,,update,update,"Bonjour, vous devriez aller parler au directeur",*clic* *clic* Je prend des photos.,"On a encerclé le bâtiment, tout est sous contrôle.",C'est un très beau dinosaure !,"Une machine compliqué, ça clignote ...","Un étrange grimoire ... une faible lueur semble sortir de ses pages, mais impossible de l'ouvrir.",
+step,On devrait aller parler au directeur,,Hum ... on dirait qu'il manque quelque chose. Cette vitrine est bien vide.,update,,,,,,,
+step,One devrait aller inspecter la vitrine,,update,"Vous tombez à pic... La clé des spectres à été volée !
 Personne n'est sorti du batiment depuis l'évenement.
 La vitrine est encore exactement dans l'état dans laquelle on l'a trouvé.
-Peut-être que vous pourriez commencer par aller voir si il y a des indices ?",,,,,
-step,"Clairement, cette vitrine à été malemené pendant le cambriolage. La plaque informative est légerment tordue.
+Peut-être que vous pourriez commencer par aller voir si il y a des indices ?",,,,,,,
+step,Où est-ce qu'on pourrait trouver du scotch et de la poudre ?,,"Clairement, cette vitrine à été malemené pendant le cambriolage. La plaque informative est légerment tordue.
 Et on vois clairement des empreintes de doigts sur la vitrine ! On devroit pouvoir les relever pour identifier le suspect !
-Du scotch et de la poudre, où pourrait-on trouver ça ?",,,,,,
-step,,,update,"Olala, la clé des spectres à été volée.",,,
-step,update,,"Vous voulez de la poussière ?!? Oui, je dois en avoir dans cette poubelle, tenez.","Si quelqu'un l'a volée, c'est peut être un fantôme. En tout cas, c'est sûr que c'est pas moi.",,,
-step,"BANGO ! On a les empreintes.
-Le directeur devrait avoir les empruntes de tous les gens qui étaient dans le batiment. On devrait pouvoir les identifier.",update,,,,,
-step,,Vous avez les empreintes du coupable ? Vous devriez aller au labo pour les faire identifier.,,,,,
-step,,,,,,,
-step,,,,,,,
-step,,,update,invisible,,,
-step,,,"Votre suspicion porte sur ma négligence ? Je néttoie ce musée de fond en comble tous les jours. Vous pensez vraiment que j'aurais laissé des traces de doigt sur une vitrine si j'étais coupable. Allez, cessez vos enfantillage, je dois filer, j'ai encore tout un squelette de Triceratops à dépoussièrer.",update,,,
-step,,,invisible,"C'est pas moi !
+Du scotch et de la poudre, où pourrait-on trouver ça ?",,update,"Olala, la clé des spectres à été volée.",,,,,
+step,On devrait retourner à la vitrine avec la poussière.,[poussiere],update,,"Vous voulez de la poussière ?!? Oui, je dois en avoir dans cette poubelle, tenez.",,,,,,
+step,On devrait retourner voir le directeur avec les empreintes,[scotch],"BANGO ! On a les empreintes.
+Le directeur devrait avoir les empruntes de tous les gens qui étaient dans le batiment. On devrait pouvoir les identifier.",update,,"Si quelqu'un l'a volée, c'est peut être un fantôme. En tout cas, c'est sûr que c'est pas moi.",,,,,
+step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez courte finalement.",[resulat],,Vous avez les empreintes du coupable ? Qui est-ce que ça peut bien être ?,update,,,,,,
+step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez courte finalement.",,,,"Votre suspicion porte sur ma négligence ? Je néttoie ce musée de fond en comble tous les jours. Vous pensez vraiment que j'aurais laissé des traces de doigt sur une vitrine si j'étais coupable. Allez, cessez vos enfantillage, je dois filer, j'ai encore tout un squelette de Triceratops à dépoussièrer.",update,,,,,
+step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez courte finalement.",,,,,"C'est pas moi !
 Je vous jure c'est pas moi, c'est un fantôme.
 Je l'ai vu.
-C'est un fantôme.",,,
-step,,,,,,,
-step,,,,,,,
-step,,,,update,,,
-step,,update,,ALORS ! Je vois disais bien que c'était pas moi ! C'est un fantôme ! J'en suis sûr.,,,
-step,,"Un fantôme vous dites ? C'est vrai qu'il se passe des choses louche dans ce musée. Vous devriez aller voir dans la salle des archives, c'est là qu'on a le plus d'activité louche. Je vous aurais bien accompagné, c'est pas du tout que j'ai la frousse, mais je dois trier mes trombones par taille.",,,,,
-step,,,,,,,
-step,,,,,,,
-step,,,,,,,
-step,,update,,,,,
-step,,La clé des spectre ? Elle est liée à une des portes dans la salle de l'egypte antique. Mais personne n'a jamais réussi à la faire marcher.,,,,,
+C'est un fantôme.",Update,,,,
+step,Un analyseur d'empreinte ?,,,,,,C'est moi la sécurité ici. Vous devrier utiliser l'analyseur de la salle du dino pour analyser vos empreintes.,,update,,
+step,Le dino !?,,,,,,,update,Les empreintes montrent des pattes de dinosaure,,
+step,"Ça n'a aucun sens, on devrait retourner voir le directeur.",,,update,,ALORS ! Je vois disais bien que c'était pas moi ! C'est un fantôme ! J'en suis sûr.,,Il y a un fantôme dans le dinosaure !,,,
+step,On devrait aller voir la salle des archives,,,"Un fantôme vous dites ? C'est vrai qu'il se passe des choses louche dans ce musée. Vous devriez aller voir dans la salle des archives, c'est là qu'on a le plus d'activité louche. Je vous aurais bien accompagné, c'est pas du tout que j'ai la frousse, mais je dois trier mes trombones par taille.",,,,,,update,
+step,Où est-ce qu'on a vu des symboles comme ça déjà ?,,,La clé des spectre ? Elle est liée à une des portes dans la salle de l'egypte antique. Mais personne n'a jamais réussi à la faire marcher.,,,,,,"Le grimoire s'est ouvert ! Ça parle de la clé des spectres. Et il y a un étrange symbole inscrit dedans, comme un code.",update
+step,,,,,,,,,,,Le code a ouvert un portail vers une autre dimension !
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,
+step,,,,,,,,,,,

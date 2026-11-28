@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://miue3i8b27cf" path="res://ui/dialogue/dialoguebox_02.png" id="7_3w4w2"]
 [ext_resource type="Texture2D" uid="uid://cjfm6qwp0bqem" path="res://ui/dialogue/dialoguebox_03.png" id="8_w3ysr"]
 [ext_resource type="FontFile" uid="uid://brdg0rkpgu0ew" path="res://fonts/Jersey10-Regular.ttf" id="9_1mldi"]
+[ext_resource type="Script" path="res://ui/quest/quest_ui.gd" id="quest_ui"]
 
 [sub_resource type="Environment" id="Environment_50okk"]
 
@@ -26,6 +27,19 @@ frame_1/texture = ExtResource("7_3w4w2")
 frame_1/duration = 1.0
 frame_2/texture = ExtResource("8_w3ysr")
 frame_2/duration = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_quest"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+texture = SubResource("AnimatedTexture_kgcfl")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="Protagonist" type="Node3D" unique_id=1932501119]
 
@@ -144,3 +158,25 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("9_1mldi")
 theme_override_font_sizes/font_size = 22
 text = "rzer"
+
+[node name="QuestUI" type="MarginContainer" parent="." unique_id=1880417341]
+offset_right = 362.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+script = ExtResource("quest_ui")
+
+[node name="Panel" type="PanelContainer" parent="QuestUI" unique_id=1880417342]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_quest")
+
+[node name="Label" type="Label" parent="QuestUI/Panel" unique_id=1880417343]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_1mldi")
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
