@@ -133,7 +133,7 @@ transform = Transform3D(-0.6536835, 0.29386944, 0.6973798, 0.072451636, 0.941593
 stream = ExtResource("12_osidk")
 volume_db = -12.0
 
-[node name="museum" parent="." unique_id=1185838092 instance=ExtResource("13_rlvb3")]
+[node name="museum" type="Node3D" parent="." unique_id=1185838092 instance=ExtResource("13_rlvb3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4707985, -4.7683716e-07, 15.480972)
 
 [node name="vitrine" type="Node3D" parent="." unique_id=1880417311]
@@ -166,6 +166,7 @@ thread_name = "policier"
 animations = ExtResource("anim_perso")
 
 [node name="Model" parent="policier" unique_id=1880417326 instance=ExtResource("policier_blend")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047897693, 0)
 
 [node name="touriste" type="Node3D" parent="." unique_id=1880417327]
 transform = Transform3D(0.966515, 0, -1.750957, 0, 2, 0, 1.750957, 0, 0.966515, -15.737284, -0.000101, -2.574816)
@@ -226,7 +227,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0015945435, 0.49016476, 0.
 shape = SubResource("CylinderShape3D_srbig")
 
 [node name="WrapToLibrary" parent="." unique_id=1302522583 instance=ExtResource("wrap_scene")]
-transform = Transform3D(0.98169625, 0, 0.19045332, 0, 1, 0, -0.19045332, 0, 0.98169625, -13.498687, -0.09357416, -17.839123)
+transform = Transform3D(0.98169625, 0, 0.19045332, 0, 1, 0, -0.19045332, 0, 0.98169625, -14.583676, -0.09357416, -21.393463)
 target = &"WrapToMuseum"
 
 [editable path="maryvone/Model"]
