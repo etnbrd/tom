@@ -25,6 +25,7 @@ sky_material = SubResource("ProceduralSkyMaterial_hddm4")
 background_mode = 2
 sky = SubResource("Sky_wsoam")
 tonemap_mode = 4
+ssr_enabled = true
 ssao_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="Mat_debug_spawn"]
@@ -105,6 +106,22 @@ transform = Transform3D(1, 0, 0, 0, 0.11158995, 0.9937543, 0, -0.9937543, 0.1115
 shadow_enabled = true
 area_range = 7.686
 area_attenuation = -0.667
+area_size = Vector2(2.3067157, 2.782374)
+
+[node name="AreaLight3D4" type="AreaLight3D" parent="." unique_id=98836390]
+transform = Transform3D(1, 0, 0, 0, -0.9380415, 0.34652305, 0, -0.34652305, -0.9380415, -9.629183, 4.5799074, -26.728907)
+light_color = Color(0.76033354, 0.68486243, 0.5666041, 1)
+shadow_enabled = true
+area_range = 16.763
+area_attenuation = -0.101
+area_size = Vector2(2.3067157, 2.782374)
+
+[node name="AreaLight3D5" type="AreaLight3D" parent="." unique_id=1433512956]
+transform = Transform3D(0.80947256, -0.3186466, -0.4931719, 0.5871577, 0.4392954, 0.679901, 0, -0.8399309, 0.5426934, -1.2785978, 6.632517, -22.025612)
+light_color = Color(0.50448084, 0.7601194, 0.65910363, 1)
+shadow_enabled = true
+area_range = 16.763
+area_attenuation = -0.101
 area_size = Vector2(2.3067157, 2.782374)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1163230960]
