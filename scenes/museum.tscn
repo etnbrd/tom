@@ -3,6 +3,8 @@
 [ext_resource type="Shader" uid="uid://css5o1sd0vcfu" path="res://scenes/vfx/cinema_grain.gdshader" id="5_grain"]
 [ext_resource type="AudioStream" uid="uid://dmwst7jheqjx4" path="res://sound/Whispers in the Fog(1).mp3" id="12_osidk"]
 [ext_resource type="PackedScene" uid="uid://xh0ge87xu36b" path="res://assets/museum/museum.blend" id="13_rlvb3"]
+[ext_resource type="PackedScene" uid="uid://dg2bg2y2li0fx" path="res://assets/museum/doors.blend" id="14_5r0we"]
+[ext_resource type="Script" uid="uid://c0r3im2dde62q" path="res://global/interaction/proximity_animator.gd" id="14_srbig"]
 [ext_resource type="PackedScene" uid="uid://58yfup11eoca" path="res://assets/analyseur.blend" id="analyseur_blend"]
 [ext_resource type="PackedScene" uid="uid://dkxntvtd1gxhd" path="res://assets/dino.blend" id="dino_blend"]
 [ext_resource type="PackedScene" uid="uid://crvt32vma0so4" path="res://assets/persos/directeur.blend" id="directeur_blend"]
@@ -60,6 +62,9 @@ shader_parameter/vignette_amount = 0.35
 shader_parameter/vignette_start = 0.45
 shader_parameter/vignette_end = 1.0
 shader_parameter/vignette_roundness = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_srbig"]
+radius = 1.5341797
 
 [node name="Node3D" type="Node3D" unique_id=463412988 node_paths=PackedStringArray("default_spawn")]
 script = ExtResource("lvl_level")
@@ -133,6 +138,7 @@ volume_db = -12.0
 
 [node name="museum" parent="." unique_id=1185838092 instance=ExtResource("13_rlvb3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.473288, -4.7683716e-07, 15.478895)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4707985, -4.7683716e-07, 15.480972)
 
 [node name="vitrine" type="Node3D" parent="." unique_id=1880417311]
 transform = Transform3D(-0.999994, 0, -0.00356, 0, 1, 0, 0.00356, 0, -0.999994, 0.174591, -0.06654, 0.302521)
@@ -202,3 +208,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Door" type="Node3D" parent="." unique_id=738144717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.068352, -0.09498811, -19.769823)
+script = ExtResource("14_srbig")
+
+[node name="doors" parent="Door" unique_id=1382823809 instance=ExtResource("14_5r0we")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.9604645e-08, 0)
+
+[node name="Skeleton3D" parent="Door/doors/Armature" parent_id_path=PackedInt32Array(1382823809, 1998292591) index="0" unique_id=1927895868]
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/1/rotation = Quaternion(-0.7071067, 2.17715e-08, 0.7071068, -3.1959168e-08)
+
+[node name="Area3D" type="Area3D" parent="Door" unique_id=1482180894]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door/Area3D" unique_id=1179110660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0015945435, 0.49016476, 0.37794304)
+shape = SubResource("CylinderShape3D_srbig")
+
+[editable path="Door/doors"]
