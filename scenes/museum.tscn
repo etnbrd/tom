@@ -226,7 +226,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0015945435, 0.49016476, 0.
 shape = SubResource("CylinderShape3D_srbig")
 
 [node name="WrapToLibrary" parent="." unique_id=1302522583 instance=ExtResource("wrap_scene")]
-transform = Transform3D(0.70481604, 0, 0.70939016, 0, 1, 0, -0.70939016, 0, 0.70481604, -11.490414, -0.09357416, -16.49709)
+transform = Transform3D(0.98169625, 0, 0.19045332, 0, 1, 0, -0.19045332, 0, 0.98169625, -13.498687, -0.09357416, -17.839123)
 target = &"WrapToMuseum"
 
 [editable path="maryvone/Model"]

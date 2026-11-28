@@ -36,7 +36,6 @@ shape = SubResource("BoxShape3D_auowr")
 
 [node name="Debug" type="MeshInstance3D" parent="Trigger" unique_id=1905453896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-visible = false
 cast_shadow = 0
 mesh = SubResource("BoxMesh_mm35t")
 
@@ -45,6 +44,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.25)
 
 [node name="Debug" type="MeshInstance3D" parent="Arrival" unique_id=231255214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02245152, 0.02, -0.53827155)
-visible = false
 cast_shadow = 0
 mesh = SubResource("Mesh_debug_arrival")

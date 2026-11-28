@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bdxhm8nu8k5li"]
 
-[ext_resource type="Texture2D" path="res://assets/images/floor.png" id="1_floor"]
+[ext_resource type="Texture2D" uid="uid://bfmrk6kiccf12" path="res://assets/images/floor.png" id="1_floor"]
 
 [resource]
 resource_name = "floor"

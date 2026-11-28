@@ -32,6 +32,9 @@ const LEVELS_DIR := "res://scenes/"
 	set(value):
 		arrival_distance = value
 		_update_layout()
+## The trigger box and arrival disc always show in the editor; tick this to see
+## them in the game too, e.g. to check a passage.
+@export var show_debug_in_game := false
 
 ## Wrap name -> level scene path, built on first use.
 static var _index: Dictionary = {}
@@ -50,8 +53,9 @@ func _ready() -> void:
 		return
 	assert(not target.is_empty(), "%s: wrap without a target." % get_path())
 	assert(arrival_distance > 0.5, "%s: arrival_distance must exceed the detective's radius (0.5 m)." % get_path())
-	_trigger_debug.visible = OS.is_debug_build()
-	$Arrival/Debug.visible = OS.is_debug_build()
+	# Only reached in the game: the editor returned above, so it keeps them.
+	_trigger_debug.visible = show_debug_in_game
+	$Arrival/Debug.visible = show_debug_in_game
 	$Trigger.body_entered.connect(_on_body_entered)
 
 ## Where the detective appears when arriving through this wrap.
