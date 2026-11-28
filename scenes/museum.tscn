@@ -18,12 +18,12 @@
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_qchbg"]
+[sub_resource type="Sky" id="Sky_wsoam"]
 sky_material = SubResource("ProceduralSkyMaterial_hddm4")
 
 [sub_resource type="Environment" id="Environment_kddj0"]
 background_mode = 2
-sky = SubResource("Sky_qchbg")
+sky = SubResource("Sky_wsoam")
 tonemap_mode = 4
 ssao_enabled = true
 
@@ -81,7 +81,7 @@ mesh = SubResource("Mesh_debug_spawn")
 [node name="WrapPortal" type="Area3D" parent="." unique_id=1508734258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69578743, 0, 3.2705216)
 script = ExtResource("lvl_portal")
-target_scene = "res://scenes/boat.tscn"
+target_scene = "uid://bwm8piqobidt8"
 target_spawn = &"WrapTarget"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WrapPortal" unique_id=1581015756]
@@ -110,30 +110,11 @@ area_size = Vector2(2.3067157, 2.782374)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1163230960]
 transform = Transform3D(-0.6536835, 0.29386944, 0.6973798, 0.072451636, 0.9415931, -0.32886663, -0.7532919, -0.16444837, -0.6367951, 0.31471965, 1.5783956, 0.8819852)
 
-[node name="Control" type="Control" parent="." unique_id=1199994148]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Grain" type="ColorRect" parent="Control" unique_id=1525215592]
-visible = false
-material = SubResource("ShaderMaterial_grain")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=570716308]
 stream = ExtResource("12_osidk")
 volume_db = -12.0
 
-[node name="museum" type="Node3D" parent="." unique_id=1185838092 instance=ExtResource("13_rlvb3")]
+[node name="museum" parent="." unique_id=1185838092 instance=ExtResource("13_rlvb3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.473288, -4.7683716e-07, 15.478895)
 
 [node name="vitrine" type="Node3D" parent="." unique_id=1880417311]
@@ -186,3 +167,21 @@ thread_name = "Dino"
 
 [node name="Model" parent="dino" unique_id=1880417334 instance=ExtResource("dino_blend")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.299657, -1.602046, -0.187134)
+
+[node name="Control" type="Control" parent="." unique_id=1199994148]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Grain" type="ColorRect" parent="Control" unique_id=1525215592]
+material = SubResource("ShaderMaterial_grain")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

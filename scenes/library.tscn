@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bwm8piqobidt8"]
+
+[ext_resource type="Script" uid="uid://un373cot3ltd" path="res://global/level/level.gd" id="1_n61aj"]
+[ext_resource type="Script" uid="uid://dy3yu73xu6ss" path="res://global/level/portal.gd" id="2_igipr"]
+[ext_resource type="PackedScene" uid="uid://kr4sbwx3oqg6" path="res://assets/museum/library.blend" id="3_6frsu"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_t7twq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t7twq"]
+size = Vector3(3.1506348, 0.9147949, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_debug_portal"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 0.6, 1, 0.35)
+
+[sub_resource type="BoxMesh" id="Mesh_debug_portal"]
+material = SubResource("Mat_debug_portal")
+size = Vector3(1, 0.9147949, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_debug_spawn"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.2, 1, 0.3, 0.6)
+
+[sub_resource type="CylinderMesh" id="Mesh_debug_spawn"]
+material = SubResource("Mat_debug_spawn")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.04
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n61aj"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_qchbg"]
+sky_material = SubResource("ProceduralSkyMaterial_n61aj")
+
+[sub_resource type="Environment" id="Environment_igipr"]
+background_mode = 2
+sky = SubResource("Sky_qchbg")
+tonemap_mode = 4
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 1.08
+glow_hdr_scale = 2.22
+
+[node name="Boat" type="Node3D" unique_id=332685201 node_paths=PackedStringArray("default_spawn")]
+script = ExtResource("1_n61aj")
+default_spawn = NodePath("WrapTarget")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1219193752]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=573933906]
+shape = SubResource("WorldBoundaryShape3D_t7twq")
+
+[node name="WrapPortal" type="Area3D" parent="." unique_id=1622477037]
+transform = Transform3D(0.9491449, 0, -0.31483957, 0, 1, 0, 0.31483957, 0, 0.9491449, -1.4414829, 2.3841858e-07, 3.9496524)
+script = ExtResource("2_igipr")
+target_scene = "res://scenes/museum.tscn"
+target_spawn = &"WrapTarget"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WrapPortal" unique_id=942646300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18524003, 0.4581294, -0.014722347)
+shape = SubResource("BoxShape3D_t7twq")
+
+[node name="Debug" type="MeshInstance3D" parent="WrapPortal" unique_id=1880417303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45812988, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("Mesh_debug_portal")
+
+[node name="WrapTarget" type="Marker3D" parent="." unique_id=652020582]
+transform = Transform3D(-0.98811793, 0, -0.15369776, 0, 1, 0, 0.15369776, 0, -0.98811793, -0.1927985, 0, 2.1747353)
+
+[node name="Debug" type="MeshInstance3D" parent="WrapTarget" unique_id=1880417304]
+cast_shadow = 0
+mesh = SubResource("Mesh_debug_spawn")
+
+[node name="library" parent="." unique_id=1295231011 instance=ExtResource("3_6frsu")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1449540602]
+environment = SubResource("Environment_igipr")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=12922337]
+transform = Transform3D(0.97865015, -0.109666206, 0.17383096, -0.20553313, -0.5221779, 0.8276995, 4.440892e-16, -0.8457563, -0.5335695, -0.18051541, 4.4555855, -2.7331133)
+light_energy = 6.5
+light_size = 0.781
+shadow_enabled = true
+area_range = 6.0
+area_attenuation = 0.167

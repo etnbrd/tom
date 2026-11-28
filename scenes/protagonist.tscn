@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://miue3i8b27cf" path="res://ui/dialogue/dialoguebox_02.png" id="7_3w4w2"]
 [ext_resource type="Texture2D" uid="uid://cjfm6qwp0bqem" path="res://ui/dialogue/dialoguebox_03.png" id="8_w3ysr"]
 [ext_resource type="FontFile" uid="uid://brdg0rkpgu0ew" path="res://fonts/Jersey10-Regular.ttf" id="9_1mldi"]
-[ext_resource type="Script" path="res://ui/quest/quest_ui.gd" id="quest_ui"]
+[ext_resource type="Script" uid="uid://dls1oclghs6y0" path="res://ui/quest/quest_ui.gd" id="quest_ui"]
 
 [sub_resource type="Environment" id="Environment_50okk"]
 
@@ -120,6 +120,7 @@ mouse_filter = 2
 script = ExtResource("5_0s318")
 
 [node name="DialogueRect" type="NinePatchRect" parent="UI" unique_id=1241858815]
+self_modulate = Color(1, 1, 1, 0.3137255)
 clip_contents = true
 layout_mode = 1
 anchors_preset = 8
@@ -168,6 +169,7 @@ theme_override_constants/margin_top = 16
 script = ExtResource("quest_ui")
 
 [node name="Panel" type="PanelContainer" parent="QuestUI" unique_id=1880417342]
+self_modulate = Color(1, 1, 1, 0.50980395)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
