@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://kv3rvt3fufdl"]
 
-[ext_resource type="Shader" uid="uid://css5o1sd0vcfu" path="res://scenes/vfx/cinema_grain.gdshader" id="5_grain"]
-[ext_resource type="AudioStream" uid="uid://dmwst7jheqjx4" path="res://sound/Whispers in the Fog(1).mp3" id="12_osidk"]
 [ext_resource type="PackedScene" uid="uid://xh0ge87xu36b" path="res://assets/museum/museum.blend" id="13_rlvb3"]
 [ext_resource type="PackedScene" uid="uid://dg2bg2y2li0fx" path="res://assets/museum/doors.blend" id="14_5r0we"]
 [ext_resource type="Script" uid="uid://c0r3im2dde62q" path="res://global/interaction/proximity_animator.gd" id="14_srbig"]
@@ -10,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://dkxntvtd1gxhd" path="res://assets/dino.blend" id="dino_blend"]
 [ext_resource type="PackedScene" uid="uid://crvt32vma0so4" path="res://assets/persos/directeur.blend" id="directeur_blend"]
 [ext_resource type="Script" uid="uid://ctl621a8xicek" path="res://global/interaction/interactable_node.gd" id="int_node"]
-[ext_resource type="Script" uid="uid://un373cot3ltd" path="res://global/level/level.gd" id="lvl_level"]
 [ext_resource type="PackedScene" uid="uid://db5w4jx4guhp" path="res://assets/persos/menage.blend" id="menage_blend"]
 [ext_resource type="PackedScene" uid="uid://djr7b30tykmij" path="res://assets/persos/policier.blend" id="policier_blend"]
 [ext_resource type="PackedScene" uid="uid://5uyqs1u4ru0f" path="res://assets/persos/touriste.blend" id="touriste_blend"]
@@ -30,16 +27,6 @@ sky = SubResource("Sky_wsoam")
 tonemap_mode = 4
 ssr_enabled = true
 ssao_enabled = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_grain"]
-shader = ExtResource("5_grain")
-shader_parameter/grain_strength = 0.06
-shader_parameter/grain_size = 1.0
-shader_parameter/grain_fps = 24.0
-shader_parameter/vignette_amount = 0.35
-shader_parameter/vignette_start = 0.45
-shader_parameter/vignette_end = 1.0
-shader_parameter/vignette_roundness = 1.0
 
 [sub_resource type="Animation" id="Animation_re8wp"]
 resource_name = "in"
@@ -86,9 +73,7 @@ _data = {
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_srbig"]
 radius = 1.5341797
 
-[node name="Node3D" type="Node3D" unique_id=463412988 node_paths=PackedStringArray("spawn")]
-script = ExtResource("lvl_level")
-spawn = NodePath("Start")
+[node name="Node3D" type="Node3D" unique_id=463412988]
 
 [node name="Start" type="Marker3D" parent="." unique_id=1764205583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4180048, 0.838871, -1.5371318)
@@ -128,10 +113,6 @@ area_size = Vector2(2.3067157, 2.782374)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1163230960]
 transform = Transform3D(-0.6536835, 0.29386944, 0.6973798, 0.072451636, 0.9415931, -0.32886663, -0.7532919, -0.16444837, -0.6367951, 0.31471965, 1.5783956, 0.8819852)
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=570716308]
-stream = ExtResource("12_osidk")
-volume_db = -12.0
 
 [node name="museum" type="Node3D" parent="." unique_id=1185838092 instance=ExtResource("13_rlvb3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4707985, -4.7683716e-07, 15.480972)
@@ -191,24 +172,6 @@ thread_name = "Dino"
 
 [node name="Model" parent="dino" unique_id=1880417334 instance=ExtResource("dino_blend")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.299657, -1.602046, -0.187134)
-
-[node name="Control" type="Control" parent="." unique_id=1199994148]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Grain" type="ColorRect" parent="Control" unique_id=1525215592]
-material = SubResource("ShaderMaterial_grain")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="Door" type="Node3D" parent="." unique_id=738144717]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.068352, -0.09498811, -19.769823)

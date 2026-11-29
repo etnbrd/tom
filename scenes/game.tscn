@@ -12,6 +12,10 @@
 [ext_resource type="Script" uid="uid://dls1oclghs6y0" path="res://ui/quest/quest_ui.gd" id="quest_ui"]
 [ext_resource type="Script" path="res://ui/inventory/inventory_ui.gd" id="inventory_ui"]
 [ext_resource type="Script" path="res://ui/tooltip/tooltip_ui.gd" id="tooltip_ui"]
+[ext_resource type="Script" path="res://global/level/game.gd" id="game_script"]
+[ext_resource type="PackedScene" uid="uid://kv3rvt3fufdl" path="res://scenes/levels/museum.tscn" id="start_level"]
+[ext_resource type="AudioStream" uid="uid://dmwst7jheqjx4" path="res://sound/Whispers in the Fog(1).mp3" id="music"]
+[ext_resource type="Shader" uid="uid://css5o1sd0vcfu" path="res://scenes/vfx/cinema_grain.gdshader" id="5_grain"]
 
 [sub_resource type="Environment" id="Environment_50okk"]
 
@@ -56,7 +60,21 @@ texture_margin_bottom = 10.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="Protagonist" type="Node3D" unique_id=1932501119]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grain"]
+shader = ExtResource("5_grain")
+shader_parameter/grain_strength = 0.06
+shader_parameter/grain_size = 1.0
+shader_parameter/grain_fps = 24.0
+shader_parameter/vignette_amount = 0.35
+shader_parameter/vignette_start = 0.45
+shader_parameter/vignette_end = 1.0
+shader_parameter/vignette_roundness = 1.0
+
+[node name="Game" type="Node3D" unique_id=1932501119]
+script = ExtResource("game_script")
+start_level = ExtResource("start_level")
+
+[node name="Level" type="Node3D" parent="." unique_id=1880417381]
 
 [node name="interest" type="Node3D" parent="." unique_id=1403729561]
 
@@ -73,6 +91,15 @@ run_lead_return = 1.0
 [node name="Camera3D" type="Camera3D" parent="cameraRig" unique_id=209743938]
 transform = Transform3D(0.7814976, 0.4596281, -0.42190468, 0, 0.6762287, 0.7366918, 0.62390834, -0.5757228, 0.52847105, -5.6572328, 10.425048, 6.9488673)
 fov = 25.0
+
+[node name="Grain" type="ColorRect" parent="." unique_id=1525215592]
+material = SubResource("ShaderMaterial_grain")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="VFX" type="Control" parent="." unique_id=1915251603]
 layout_mode = 3
@@ -241,3 +268,19 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("9_1mldi")
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=570716308]
+stream = ExtResource("music")
+volume_db = -12.0
+
+[node name="Fade" type="CanvasLayer" parent="." unique_id=1880417382]
+layer = 100
+
+[node name="Black" type="ColorRect" parent="Fade" unique_id=1880417383]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

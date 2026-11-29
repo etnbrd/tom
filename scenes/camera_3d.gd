@@ -40,6 +40,17 @@ func _process(delta: float) -> void:
 	else:
 		rotation=lerp(rotation,og_rot,delta*5.0)
 
+## Jumps straight to its resting framing on the detective, e.g. after she was
+## teleported: following her smoothly would sweep across the whole level, and the
+## zoom, which reacts to how far she moved in a frame, would jump.
+func snap() -> void:
+	_lead = Vector3.ZERO
+	interest.global_position = character.global_position
+	global_position = ofset + character.global_position
+	last_pos = character.global_position
+	camera.fov = og_fov
+	rotation = og_rot
+
 ## Push the rig ahead of the detective while she runs, then let it drift home.
 ## Both moves are exponential easings (frame-rate independent), with the return
 ## rate well below the gain so getting ahead reads as a burst and coming back

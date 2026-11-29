@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bwm8piqobidt8"]
 
-[ext_resource type="Script" uid="uid://un373cot3ltd" path="res://global/level/level.gd" id="1_n61aj"]
 [ext_resource type="PackedScene" uid="uid://kr4sbwx3oqg6" path="res://assets/museum/library.blend" id="3_6frsu"]
 [ext_resource type="Script" uid="uid://ctl621a8xicek" path="res://global/interaction/interactable_node.gd" id="4_6frsu"]
 [ext_resource type="PackedScene" uid="uid://drytsjh2u00v8" path="res://assets/museum/grimoire.blend" id="5_dr2oc"]
@@ -25,9 +24,7 @@ glow_enabled = true
 glow_intensity = 1.08
 glow_hdr_scale = 2.22
 
-[node name="Boat" type="Node3D" unique_id=332685201 node_paths=PackedStringArray("spawn")]
-script = ExtResource("1_n61aj")
-spawn = NodePath("WrapToMuseum/Arrival")
+[node name="Boat" type="Node3D" unique_id=332685201]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1219193752]
 

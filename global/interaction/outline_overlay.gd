@@ -63,13 +63,13 @@ func _ready() -> void:
 	_match_viewport_size()
 
 	if warm_up:
-		_warm_up()
+		prewarm()
 
 ## Draws the real thing for two frames at fade 0 — invisible, but enough to make
 ## the GPU allocate both targets and compile every pipeline the effect needs.
 ## The props are put on the outline layer for the duration, otherwise the mask
 ## renders nothing and their pipelines are never built, which is most of the cost.
-func _warm_up() -> void:
+func prewarm() -> void:
 	_warming = true
 	await get_tree().process_frame   # let every prop's _ready() register it
 
