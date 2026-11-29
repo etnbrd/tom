@@ -86,9 +86,9 @@ _data = {
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_srbig"]
 radius = 1.5341797
 
-[node name="Node3D" type="Node3D" unique_id=463412988 node_paths=PackedStringArray("default_spawn")]
+[node name="Node3D" type="Node3D" unique_id=463412988 node_paths=PackedStringArray("spawn")]
 script = ExtResource("lvl_level")
-default_spawn = NodePath("Start")
+spawn = NodePath("Start")
 
 [node name="Start" type="Marker3D" parent="." unique_id=1764205583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4180048, 0.838871, -1.5371318)

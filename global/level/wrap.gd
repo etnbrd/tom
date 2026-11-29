@@ -36,8 +36,13 @@ const LEVELS_DIR := "res://scenes/"
 ## them in the game too, e.g. to check a passage.
 @export var show_debug_in_game := false
 
-## Wrap name -> level scene path, built on first use.
+## Every level scene in LEVELS_DIR, by path, once loaded. Held so levels stay
+## loaded, which makes travelling instant (their shaders already compiled).
+static var _levels: Dictionary = {}
+## Wrap name -> path of the level holding it, built by preload_levels().
 static var _index: Dictionary = {}
+## True while preload_levels() is loading and indexing the levels.
+static var _loading := false
 
 @onready var _shape: CollisionShape3D = $Trigger/CollisionShape3D
 @onready var _trigger_debug: MeshInstance3D = $Trigger/Debug
@@ -58,9 +63,12 @@ func _ready() -> void:
 	$Arrival/Debug.visible = show_debug_in_game
 	$Trigger.body_entered.connect(_on_body_entered)
 
-## Where the detective appears when arriving through this wrap.
-func arrival_position() -> Vector3:
-	return _arrival.global_position
+## Where the detective appears when arriving through this wrap, facing its +Z:
+## into the room, her back to the wrap.
+func arrival() -> Marker3D:
+	# Not _arrival: travel() asks before this wrap is ready (its level is not in
+	# the tree yet), when @onready variables are still unset.
+	return $Arrival
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Fighter:
@@ -75,25 +83,48 @@ func _update_layout() -> void:
 	_trigger_debug.position = _shape.position
 	_arrival.position = Vector3(0, 0, trigger_size.z / 2.0 + arrival_distance)
 
-## Path of the level scene holding the wrap named `wrap_name`.
-static func scene_of(wrap_name: StringName) -> String:
-	if _index.is_empty():
-		_build_index()
-	assert(_index.has(wrap_name), "Wrap: no wrap named '%s' in the levels of %s." % [wrap_name, LEVELS_DIR])
-	return _index[wrap_name]
-
-## Reads every scene in LEVELS_DIR without instantiating it (SceneState), and
-## records the wraps instanced directly in each.
-static func _build_index() -> void:
+## Loads every level in the background, then indexes their wraps, once. Called
+## when a level starts, without waiting for it: by the time the detective reaches
+## a wrap, its target is loaded and (Godot 4.4+) the shaders it needs were
+## compiled during the load rather than on the first frame drawn there, which
+## used to freeze for seconds.
+static func preload_levels(tree: SceneTree) -> void:
+	if _loading or not _levels.is_empty():
+		return
+	_loading = true
+	var paths := PackedStringArray()
 	for file in ResourceLoader.list_directory(LEVELS_DIR):
-		if file.get_extension() != "tscn":
+		if file.get_extension() == "tscn":
+			paths.append(LEVELS_DIR + file)
+	for path in paths:
+		var error := ResourceLoader.load_threaded_request(path)
+		assert(error == OK, "Wrap: cannot load %s (%s)." % [path, error_string(error)])
+	for path in paths:
+		# One frame at a time, so the game keeps running while it loads.
+		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await tree.process_frame
+		var scene: PackedScene = ResourceLoader.load_threaded_get(path)
+		assert(scene != null, "Wrap: failed to load %s." % path)
+		_levels[path] = scene
+		_index_wraps(path, scene)
+	_loading = false
+
+## The level scene holding the wrap named `wrap_name`. A coroutine: if the levels
+## are still loading (only if she reaches a wrap that fast), waits for them.
+static func scene_of(tree: SceneTree, wrap_name: StringName) -> PackedScene:
+	while _loading:
+		await tree.process_frame
+	assert(_index.has(wrap_name), "Wrap: no wrap named '%s' in the levels of %s." % [wrap_name, LEVELS_DIR])
+	return _levels[_index[wrap_name]]
+
+## Records the wraps instanced directly in `scene`, read from its SceneState
+## without instantiating it.
+static func _index_wraps(path: String, scene: PackedScene) -> void:
+	var state := scene.get_state()
+	for i in state.get_node_count():
+		var instance := state.get_node_instance(i)
+		if instance == null or instance.resource_path != SCENE_PATH:
 			continue
-		var path := LEVELS_DIR + file
-		var state := (load(path) as PackedScene).get_state()
-		for i in state.get_node_count():
-			var instance := state.get_node_instance(i)
-			if instance == null or instance.resource_path != SCENE_PATH:
-				continue
-			var wrap_name := state.get_node_name(i)
-			assert(not _index.has(wrap_name), "Wrap: '%s' is used in both %s and %s; wrap names must be unique." % [wrap_name, _index.get(wrap_name), path])
-			_index[wrap_name] = path
+		var wrap_name := state.get_node_name(i)
+		assert(not _index.has(wrap_name), "Wrap: '%s' is used in both %s and %s; wrap names must be unique." % [wrap_name, _index.get(wrap_name), path])
+		_index[wrap_name] = path

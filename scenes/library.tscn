@@ -25,9 +25,9 @@ glow_enabled = true
 glow_intensity = 1.08
 glow_hdr_scale = 2.22
 
-[node name="Boat" type="Node3D" unique_id=332685201 node_paths=PackedStringArray("default_spawn")]
+[node name="Boat" type="Node3D" unique_id=332685201 node_paths=PackedStringArray("spawn")]
 script = ExtResource("1_n61aj")
-default_spawn = NodePath("WrapToMuseum/Arrival")
+spawn = NodePath("WrapToMuseum/Arrival")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1219193752]
 
