@@ -19,7 +19,7 @@ step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez co
 step,"Il n'y a pas grand monde dans ce musée, la liste des suspect est assez courte finalement.",empreinte,,,Vous avez parlé au flic ? C'est le plus suspect de tous.,"C'est pas moi !
 Je vous jure c'est pas moi, c'est un fantôme.
 Je l'ai vu.
-C'est un fantôme.",Update,,,,
+C'est un fantôme.",update,,,,
 step,Un analyseur d'empreinte ?,resultat,,,Un dino vous dite ? Ça fait froid dans le dos.,,C'est moi la sécurité ici. Vous devrier utiliser l'analyseur de la salle du dino pour analyser vos empreintes.,,update,,
 step,Le dino !?,resultat,,update,,ALORS ! Je vois disais bien que c'était pas moi ! C'est un fantôme ! J'en suis sûr.,,update,Les empreintes montrent des pattes de dinosaure,,
 step,"Ça n'a aucun sens, on devrait retourner voir le directeur.",,,"Un fantôme vous dites ? C'est vrai qu'il se passe des choses louche dans ce musée. Vous devriez aller voir dans la salle des archives, c'est là qu'on a le plus d'activité louche. Je vous aurais bien accompagné, c'est pas du tout que j'ai la frousse, mais je dois trier mes trombones par taille.",,,,Il y a un fantôme dans le dinosaure !,,update,
