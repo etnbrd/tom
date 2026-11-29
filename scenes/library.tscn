@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://un373cot3ltd" path="res://global/level/level.gd" id="1_n61aj"]
 [ext_resource type="PackedScene" uid="uid://kr4sbwx3oqg6" path="res://assets/museum/library.blend" id="3_6frsu"]
+[ext_resource type="Script" uid="uid://ctl621a8xicek" path="res://global/interaction/interactable_node.gd" id="4_6frsu"]
+[ext_resource type="PackedScene" uid="uid://drytsjh2u00v8" path="res://assets/museum/grimoire.blend" id="5_dr2oc"]
+[ext_resource type="PackedScene" uid="uid://b4b6wwnqyp411" path="res://assets/museum/portal.blend" id="portal_blend"]
 [ext_resource type="PackedScene" uid="uid://cv11k604j0k6p" path="res://global/level/wrap.tscn" id="wrap_scene"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_t7twq"]
@@ -32,6 +35,7 @@ default_spawn = NodePath("WrapToMuseum/Arrival")
 shape = SubResource("WorldBoundaryShape3D_t7twq")
 
 [node name="library" parent="." unique_id=1295231011 instance=ExtResource("3_6frsu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0046077967, 0, -0.001894474)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1449540602]
 environment = SubResource("Environment_igipr")
@@ -49,3 +53,18 @@ transform = Transform3D(-0.9491449, 0, 0.3148396, 0, 1, 0, -0.3148396, 0, -0.949
 target = &"WrapToLibrary"
 trigger_size = Vector3(3.1506348, 2, 1)
 arrival_distance = 1.58
+
+[node name="InteractableNode" type="Node3D" parent="." unique_id=1414164785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42819, 0, -4.971465)
+script = ExtResource("4_6frsu")
+thread_name = "grimoire"
+metadata/_custom_type_script = "uid://ctl621a8xicek"
+
+[node name="grimoire" type="Node3D" parent="InteractableNode" unique_id=1360599232 instance=ExtResource("5_dr2oc")]
+
+[node name="portail" type="Node3D" parent="." unique_id=1880417361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.392666, 0, -6.399435)
+script = ExtResource("4_6frsu")
+thread_name = "portail"
+
+[node name="Model" type="Node3D" parent="portail" unique_id=1880417362 instance=ExtResource("portal_blend")]

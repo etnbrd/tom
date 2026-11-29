@@ -232,4 +232,5 @@ target = &"WrapToMuseum"
 
 [editable path="maryvone/Model"]
 [editable path="touriste/Model"]
+[editable path="dino/Model"]
 [editable path="Door/doors"]

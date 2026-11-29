@@ -65,6 +65,8 @@ var enabled := true
 
 var _meshes: Array[MeshInstance3D] = []
 var _animation_player: AnimationPlayer
+## Top centre of the meshes' bounds, in this node's space; see tooltip_anchor().
+var _local_top := Vector3.ZERO
 # Two independent reasons to be outlined. Colour and width are global and live
 # on the InteractableOutline node, since one screen-space pass draws them all.
 var _in_reach := false
@@ -78,6 +80,7 @@ func _ready() -> void:
 	# this node is instanced in, so the default filter would return nothing.
 	for node in find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(node as MeshInstance3D)
+	_local_top = _compute_local_top()
 	if animations != null:
 		_setup_animations()
 
@@ -154,6 +157,23 @@ func _exit_tree() -> void:
 ## the origin where the focus should be (Object > Set Origin in Blender).
 func interaction_point() -> Vector3:
 	return global_position
+
+## Where the name tooltip hangs, in world space: just above the top of the prop.
+func tooltip_anchor() -> Vector3:
+	return global_transform * _local_top
+
+## Top centre of the bounding box of all meshes, in this node's space (so it
+## follows the node if it moves). Computed once, from the meshes' rest shape.
+func _compute_local_top() -> Vector3:
+	if _meshes.is_empty():
+		return Vector3.ZERO
+	var to_local := global_transform.affine_inverse()
+	var bounds: AABB
+	for i in _meshes.size():
+		var mesh := _meshes[i]
+		var mesh_bounds: AABB = (to_local * mesh.global_transform) * mesh.get_aabb()
+		bounds = mesh_bounds if i == 0 else bounds.merge(mesh_bounds)
+	return Vector3(bounds.get_center().x, bounds.end.y, bounds.get_center().z)
 
 func speaker() -> String:
 	return Scenario.get_thread_label(thread_name)
