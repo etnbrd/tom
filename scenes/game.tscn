@@ -11,7 +11,6 @@
 [ext_resource type="FontFile" uid="uid://brdg0rkpgu0ew" path="res://fonts/Jersey10-Regular.ttf" id="9_1mldi"]
 [ext_resource type="Script" uid="uid://dls1oclghs6y0" path="res://ui/quest/quest_ui.gd" id="quest_ui"]
 [ext_resource type="Script" path="res://ui/inventory/inventory_ui.gd" id="inventory_ui"]
-[ext_resource type="Script" path="res://ui/tooltip/tooltip_ui.gd" id="tooltip_ui"]
 [ext_resource type="Script" path="res://global/level/game.gd" id="game_script"]
 [ext_resource type="PackedScene" uid="uid://kv3rvt3fufdl" path="res://scenes/levels/museum.tscn" id="start_level"]
 [ext_resource type="AudioStream" uid="uid://dmwst7jheqjx4" path="res://sound/Whispers in the Fog(1).mp3" id="music"]
@@ -33,19 +32,6 @@ frame_1/texture = ExtResource("7_3w4w2")
 frame_1/duration = 1.0
 frame_2/texture = ExtResource("8_w3ysr")
 frame_2/duration = 1.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tooltip"]
-content_margin_left = 10.0
-content_margin_top = 6.0
-content_margin_right = 10.0
-content_margin_bottom = 6.0
-texture = SubResource("AnimatedTexture_kgcfl")
-texture_margin_left = 10.0
-texture_margin_top = 10.0
-texture_margin_right = 10.0
-texture_margin_bottom = 10.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_quest"]
 content_margin_left = 15.0
@@ -161,21 +147,14 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5_0s318")
 
-[node name="DialogueRect" type="NinePatchRect" parent="UI" unique_id=1241858815]
+[node name="Bubble" type="NinePatchRect" parent="UI" unique_id=1241858815]
+visible = false
 self_modulate = Color(1, 1, 1, 0.3137255)
 clip_contents = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -75.0
-offset_top = -22.0
-offset_right = 28.0
-offset_bottom = 73.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 48.0
+mouse_filter = 2
 texture = SubResource("AnimatedTexture_kgcfl")
 patch_margin_left = 10
 patch_margin_top = 10
@@ -184,23 +163,39 @@ patch_margin_bottom = 10
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/DialogueRect" unique_id=398839116]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
+[node name="Content" type="VBoxContainer" parent="UI/Bubble" unique_id=398839116]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 106.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="UI/DialogueRect/MarginContainer" unique_id=277755362]
+[node name="Header" type="HBoxContainer" parent="UI/Bubble/Content" unique_id=1880417392]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Thumbnail" type="TextureRect" parent="UI/Bubble/Content/Header" unique_id=1880417393]
+visible = false
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="UI/Bubble/Content/Header" unique_id=1880417391]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("9_1mldi")
+theme_override_font_sizes/font_size = 26
+
+[node name="Text" type="Label" parent="UI/Bubble/Content" unique_id=277755362]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("9_1mldi")
 theme_override_font_sizes/font_size = 22
-text = "rzer"
+autowrap_mode = 3
 
 [node name="QuestUI" type="MarginContainer" parent="." unique_id=1880417341]
 anchors_preset = 2
@@ -256,18 +251,6 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_quest")
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
-
-[node name="Tooltip" type="PanelContainer" parent="." unique_id=1880417371]
-visible = false
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_tooltip")
-script = ExtResource("tooltip_ui")
-
-[node name="Label" type="Label" parent="Tooltip" unique_id=1880417372]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("9_1mldi")
-theme_override_font_sizes/font_size = 18
-horizontal_alignment = 1
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=570716308]
 stream = ExtResource("music")

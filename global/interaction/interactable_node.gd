@@ -25,6 +25,9 @@ const OUTLINE_LAYER := 1 << 1
 ## subtracts. Lives here rather than on InteractableOutline because that script
 ## already depends on this one, and the reverse would be a cyclic reference.
 const OUTLINE_OCCLUDER_LAYER := 1 << 2
+## Where thumbnails are looked up: a prop whose thread is `directeur` shows
+## directeur.png there, if it exists, next to its name.
+const THUMBNAILS_DIR := "res://assets/images/"
 
 ## How many props are on the outline layer right now. InteractableOutline reads
 ## this to decide whether the mask pass has to run at all, which keeps that
@@ -36,7 +39,6 @@ static var outlined_count := 0
 ## How close the protagonist has to be, in metres. Per-object on purpose: a vitrine
 ## reads from further away than a key dropped on the floor.
 @export var interact_radius := 2.0
-@export var icon: CompressedTexture2D
 
 @export_group("Animation")
 ## Scene holding the animations to play on this prop's skeleton (e.g.
@@ -64,6 +66,8 @@ var dialogue := ""
 var enabled := true
 
 var _meshes: Array[MeshInstance3D] = []
+## This prop's picture, or null; see thumbnail().
+var _thumbnail: Texture2D
 var _animation_player: AnimationPlayer
 ## Top centre of the meshes' bounds, in this node's space; see tooltip_anchor().
 var _local_top := Vector3.ZERO
@@ -75,6 +79,9 @@ var _outlined := false
 
 func _ready() -> void:
 	assert(not thread_name.is_empty(), "%s: interactable without a thread_name." % get_path())
+	var thumbnail_path := THUMBNAILS_DIR + thread_name + ".png"
+	if ResourceLoader.exists(thumbnail_path):
+		_thumbnail = load(thumbnail_path)
 	add_to_group(GROUP)
 	# owned = false: the meshes belong to the imported scene, not to the scene
 	# this node is instanced in, so the default filter would return nothing.
@@ -178,6 +185,11 @@ func _compute_local_top() -> Vector3:
 func speaker() -> String:
 	return Scenario.get_thread_label(thread_name)
 
+## The picture shown next to the name: THUMBNAILS_DIR/<thread_name>.png, or null
+## when there is none.
+func thumbnail() -> Texture2D:
+	return _thumbnail
+
 ## One press of the action key on this prop. Successive presses:
 ##   1. talk: advance the story if due, and show this thread's line
 ##   2. while the line is still typing: reveal it in full
@@ -201,7 +213,7 @@ func interact() -> bool:
 	# re-reads its state, us included, so we say the line of the NEW step.
 	Scenario.update_state(thread_name)
 	if ui != null:
-		ui.display_interaction(speaker(), dialogue, icon)
+		ui.display_interaction(speaker(), dialogue, thumbnail())
 	_play_animation(action_animation)
 	interacted.emit(self)
 	return ui != null
